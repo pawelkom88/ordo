@@ -26,7 +26,17 @@
       </section>
 
       <section class="field">
-        <p class="label">Nudge style</p>
+        <div class="label-row">
+          <p class="label">Nudge style</p>
+          <button
+            type="button"
+            class="info-button"
+            data-help-key="nudge-style"
+            aria-label="Explain nudge style"
+          >
+            ?
+          </button>
+        </div>
         <div class="segmented">
           <label>
             <input type="radio" name="nudge-style" value="quiet" />
@@ -44,7 +54,17 @@
       </section>
 
       <section class="field field-inline">
-        <label for="snooze-minutes">Snooze</label>
+        <div class="label-row">
+          <label for="snooze-minutes">Snooze</label>
+          <button
+            type="button"
+            class="info-button"
+            data-help-key="snooze"
+            aria-label="Explain snooze"
+          >
+            ?
+          </button>
+        </div>
         <select id="snooze-minutes">
           <option value="15">15 min</option>
           <option value="30">30 min</option>
@@ -54,26 +74,48 @@
       </section>
 
       <section class="field field-inline">
-        <label for="saved-reminder-enabled">Saved tabs reminder</label>
+        <div class="label-row">
+          <label for="saved-reminder-enabled">Saved tabs reminder</label>
+          <button
+            type="button"
+            class="info-button"
+            data-help-key="saved-reminder"
+            aria-label="Explain saved tabs reminder"
+          >
+            ?
+          </button>
+        </div>
         <input id="saved-reminder-enabled" type="checkbox" />
       </section>
 
       <section class="field field-inline">
-        <label for="saved-reminder-days">Reminder interval (days)</label>
+        <div class="label-row">
+          <label for="saved-reminder-days">Reminder interval (days)</label>
+          <button
+            type="button"
+            class="info-button"
+            data-help-key="reminder-interval"
+            aria-label="Explain reminder interval"
+          >
+            ?
+          </button>
+        </div>
         <input id="saved-reminder-days" type="number" min="1" max="30" />
       </section>
 
       <p class="promise">Nothing closes unless you choose.</p>
 
-      <div class="actions">
-        <button id="done" type="button">Done</button>
-      </div>
-
-      <nav class="links">
-        <button id="start-review" type="button" class="link-button">Start deciding now</button>
-        <button id="open-saved" type="button" class="link-button">Open saved tabs</button>
-      </nav>
+      <section class="cta-stack" aria-label="Primary actions">
+        <button id="start-review" type="button" class="cta-button cta-primary">Start review</button>
+        <button id="open-saved" type="button" class="cta-button cta-secondary">
+          View saved tabs
+        </button>
+        <button id="close-popup" type="button" class="cta-close">Close</button>
+      </section>
     </main>
+    <div id="help-popover" class="help-popover hidden" role="tooltip" aria-hidden="true">
+      <p id="help-popover-text"></p>
+    </div>
 
     <script type="module" src="popup.js"></script>
   </body>

@@ -48,12 +48,52 @@ body {
   gap: 8px;
 }
 
+.label-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .field label,
 .field .label {
   display: block;
   margin-bottom: 6px;
   font-size: 13px;
   color: #374151;
+}
+
+.field-inline .label-row label,
+.field-inline .label-row .label {
+  margin-bottom: 0;
+}
+
+.info-button {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #1f2937;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-button:hover {
+  border-color: #94a3b8;
+}
+
+.info-button:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 1px;
+}
+
+.help-attention {
+  box-shadow: 0 0 0 2px #bfdbfe;
 }
 
 .range-row {
@@ -119,37 +159,83 @@ body {
   color: #4b5563;
 }
 
-.actions {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.actions button {
-  border: 1px solid #111;
-  background: #111;
-  color: #fff;
-  border-radius: 8px;
-  padding: 8px 14px;
-  cursor: pointer;
-}
-
-.links {
-  margin-top: 10px;
+.cta-stack {
+  margin-top: 14px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
-.link-button {
+.cta-button {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #111827;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.cta-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.cta-primary {
+  border-color: #111827;
+  background: #111827;
+  color: #fff;
+}
+
+.cta-secondary {
+  color: #1f2937;
+}
+
+.cta-button.is-emphasized {
+  border-color: #111827;
+  background: #111827;
+  color: #fff;
+}
+
+.cta-button.is-deemphasized {
+  border-color: #d1d5db;
+  background: #fff;
+  color: #374151;
+}
+
+.cta-close {
+  margin-top: 2px;
   border: 0;
   background: transparent;
-  color: #1f2937;
-  text-align: left;
-  padding: 0;
+  color: #4b5563;
+  font-size: 13px;
   cursor: pointer;
+  text-align: center;
   text-decoration: underline;
 }
 
-.link-button:hover {
+.cta-close:hover {
   color: #111827;
+}
+
+.help-popover {
+  position: fixed;
+  z-index: 30;
+  width: min(250px, calc(100vw - 20px));
+  background: #111827;
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 11px;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.24);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.help-popover p {
+  margin: 0;
+}
+
+.hidden {
+  display: none;
 }

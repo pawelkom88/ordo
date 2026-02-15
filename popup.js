@@ -1,5 +1,16 @@
 import { DEFAULT_SETTINGS, MESSAGE_TYPES, NUDGE_STYLES } from "./shared/constants.js";
 
+const UI_STORAGE_KEYS = {
+  helpSeen: "ui.helpSeen.v1"
+};
+
+const HELP_TEXT = {
+  "nudge-style": "Quiet keeps things subtle with badge updates only. Standard prompts when you pass your limit. Focused waits for a calmer moment before prompting.",
+  snooze: "Pauses tab-limit prompts for the selected duration.",
+  "saved-reminder": "Reminds you to review saved tabs when any are waiting.",
+  "reminder-interval": "Controls how often the saved-tabs reminder appears."
+};
+
 const elements = {
   threshold: document.getElementById("threshold"),
   thresholdValue: document.getElementById("threshold-value"),
@@ -9,10 +20,14 @@ const elements = {
   statusLine: document.getElementById("status-line"),
   startReview: document.getElementById("start-review"),
   openSaved: document.getElementById("open-saved"),
-  done: document.getElementById("done")
+  closePopup: document.getElementById("close-popup"),
+  helpPopover: document.getElementById("help-popover"),
+  helpPopoverText: document.getElementById("help-popover-text"),
+  helpButtons: Array.from(document.querySelectorAll(".info-button"))
 };
 
 let saveTimer = null;
+let activeHelpButton = null;
 
 void init();
 
@@ -20,8 +35,9 @@ async function init() {
   const status = await sendMessage(MESSAGE_TYPES.GET_STATUS);
   applySettingsToUI(status.settings || DEFAULT_SETTINGS);
   updateStatusLine(status);
-  updateSavedLink(status.savedCount || 0);
+  updateCtaState(status);
   bindListeners();
+  await maybeHighlightFirstTimeHelp();
 }
 
 function bindListeners() {
@@ -48,8 +64,41 @@ function bindListeners() {
     window.close();
   });
 
-  elements.done.addEventListener("click", () => {
+  elements.closePopup.addEventListener("click", () => {
     window.close();
+  });
+
+  for (const button of elements.helpButtons) {
+    button.setAttribute("aria-expanded", "false");
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const helpKey = button.dataset.helpKey;
+      if (!helpKey) {
+        return;
+      }
+      if (activeHelpButton === button) {
+        closeHelpPopover();
+        return;
+      }
+      openHelpPopover(helpKey, button);
+    });
+  }
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) {
+      return;
+    }
+    if (target.closest(".help-popover") || target.closest(".info-button")) {
+      return;
+    }
+    closeHelpPopover();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeHelpPopover();
+    }
   });
 }
 
@@ -99,7 +148,7 @@ function queueSettingsSave() {
     await sendMessage(MESSAGE_TYPES.UPDATE_SETTINGS, payload);
     const status = await sendMessage(MESSAGE_TYPES.GET_STATUS);
     updateStatusLine(status);
-    updateSavedLink(status.savedCount || 0);
+    updateCtaState(status);
   }, 120);
 }
 
@@ -117,9 +166,99 @@ function updateStatusLine(status) {
   elements.statusLine.textContent = text;
 }
 
-function updateSavedLink(savedCount) {
+function updateCtaState(status) {
+  const savedCount = status.savedCount || 0;
+  const overLimit = status.openTabs > status.settings.threshold;
+
   elements.openSaved.textContent =
-    savedCount > 0 ? `Open saved tabs (${savedCount})` : "Open saved tabs";
+    savedCount > 0 ? `View saved tabs (${savedCount})` : "View saved tabs";
+  elements.openSaved.disabled = savedCount === 0;
+  elements.openSaved.setAttribute("aria-disabled", String(savedCount === 0));
+
+  elements.startReview.classList.remove("is-emphasized", "is-deemphasized");
+  elements.openSaved.classList.remove("is-emphasized", "is-deemphasized");
+
+  if (overLimit) {
+    elements.startReview.classList.add("is-emphasized");
+    elements.openSaved.classList.add("is-deemphasized");
+    return;
+  }
+
+  if (savedCount > 0) {
+    elements.openSaved.classList.add("is-emphasized");
+    elements.startReview.classList.add("is-deemphasized");
+    return;
+  }
+
+  elements.startReview.classList.add("is-emphasized");
+  elements.openSaved.classList.add("is-deemphasized");
+}
+
+function openHelpPopover(helpKey, button) {
+  const text = HELP_TEXT[helpKey];
+  if (!text) {
+    return;
+  }
+
+  elements.helpPopoverText.textContent = text;
+  elements.helpPopover.classList.remove("hidden");
+  elements.helpPopover.setAttribute("aria-hidden", "false");
+  positionHelpPopover(button);
+
+  if (activeHelpButton) {
+    activeHelpButton.setAttribute("aria-expanded", "false");
+  }
+  activeHelpButton = button;
+  button.setAttribute("aria-expanded", "true");
+}
+
+function closeHelpPopover() {
+  elements.helpPopover.classList.add("hidden");
+  elements.helpPopover.setAttribute("aria-hidden", "true");
+  if (activeHelpButton) {
+    activeHelpButton.setAttribute("aria-expanded", "false");
+  }
+  activeHelpButton = null;
+}
+
+function positionHelpPopover(button) {
+  const buttonRect = button.getBoundingClientRect();
+  const popoverRect = elements.helpPopover.getBoundingClientRect();
+  const viewportPadding = 10;
+
+  let top = buttonRect.bottom + 8;
+  if (top + popoverRect.height > window.innerHeight - viewportPadding) {
+    top = buttonRect.top - popoverRect.height - 8;
+  }
+
+  let left = buttonRect.left - popoverRect.width + buttonRect.width;
+  if (left < viewportPadding) {
+    left = viewportPadding;
+  }
+  const maxLeft = window.innerWidth - popoverRect.width - viewportPadding;
+  left = Math.min(left, maxLeft);
+
+  elements.helpPopover.style.top = `${Math.max(viewportPadding, top)}px`;
+  elements.helpPopover.style.left = `${left}px`;
+}
+
+async function maybeHighlightFirstTimeHelp() {
+  const snapshot = await chrome.storage.local.get({
+    [UI_STORAGE_KEYS.helpSeen]: false
+  });
+  if (snapshot[UI_STORAGE_KEYS.helpSeen]) {
+    return;
+  }
+
+  const nudgeHelpButton = document.querySelector('[data-help-key="nudge-style"]');
+  if (nudgeHelpButton instanceof HTMLElement) {
+    nudgeHelpButton.classList.add("help-attention");
+    window.setTimeout(() => {
+      nudgeHelpButton.classList.remove("help-attention");
+    }, 2500);
+  }
+
+  await chrome.storage.local.set({ [UI_STORAGE_KEYS.helpSeen]: true });
 }
 
 function sendMessage(type, payload = {}) {

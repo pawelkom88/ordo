@@ -27,7 +27,7 @@ const createdAtByTabId = new Map();
 
 chrome.runtime.onInstalled.addListener(async () => {
   await boot();
-  console.log("Tab Decision Assistant installed");
+  console.log("ORDO installed");
 });
 
 chrome.runtime.onStartup.addListener(async () => {
@@ -162,6 +162,21 @@ async function handleMessage(message) {
     case MESSAGE_TYPES.SNOOZE:
       return snoozeFor(payload.minutes);
     case MESSAGE_TYPES.GET_REVIEW_ITEM:
+      if (Number.isInteger(payload.targetIndex)) {
+        return getReviewItemAtIndex(payload.sessionId, payload.targetIndex);
+      }
+      if (payload.direction) {
+        return navigateReview(payload.sessionId, payload.direction);
+      }
+      return getCurrentReviewItem(payload.sessionId);
+    case MESSAGE_TYPES.REVIEW_NAVIGATE:
+    case "REVIEW_NAVIGATE":
+      if (Number.isInteger(payload.targetIndex)) {
+        return getReviewItemAtIndex(payload.sessionId, payload.targetIndex);
+      }
+      if (payload.direction) {
+        return navigateReview(payload.sessionId, payload.direction);
+      }
       return getCurrentReviewItem(payload.sessionId);
     case MESSAGE_TYPES.REVIEW_ACTION:
       return applyReviewAction(payload.sessionId, payload.action);
@@ -420,6 +435,45 @@ async function getCurrentReviewItem(sessionId) {
     total: session.queue.length,
     counts: session.counts
   };
+}
+
+async function navigateReview(sessionId, direction) {
+  const session = reviewSessions.get(sessionId);
+  if (!session) {
+    return {
+      done: true,
+      total: 0,
+      counts: { kept: 0, saved: 0, closed: 0 }
+    };
+  }
+
+  if (direction === "previous") {
+    session.index = Math.max(0, session.index - 1);
+  } else if (direction === "next") {
+    session.index = Math.min(session.queue.length, session.index + 1);
+  } else {
+    throw new Error(`Unknown review navigation direction: ${String(direction)}`);
+  }
+
+  return getCurrentReviewItem(sessionId);
+}
+
+async function getReviewItemAtIndex(sessionId, targetIndex) {
+  const session = reviewSessions.get(sessionId);
+  if (!session) {
+    return {
+      done: true,
+      total: 0,
+      counts: { kept: 0, saved: 0, closed: 0 }
+    };
+  }
+
+  const boundedIndex = Math.min(
+    Math.max(0, Number(targetIndex)),
+    session.queue.length
+  );
+  session.index = boundedIndex;
+  return getCurrentReviewItem(sessionId);
 }
 
 async function applyReviewAction(sessionId, action) {

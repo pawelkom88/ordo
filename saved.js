@@ -3,8 +3,6 @@ import { formatRelativeTime, getSavedAgeGroup } from "./shared/time.js";
 
 const elements = {
   search: document.getElementById("search"),
-  openOne: document.getElementById("open-one"),
-  openThree: document.getElementById("open-three"),
   clearAll: document.getElementById("clear-all"),
   list: document.getElementById("saved-list"),
   emptyState: document.getElementById("empty-state")
@@ -24,16 +22,6 @@ function bindListeners() {
   elements.search.addEventListener("input", () => {
     query = elements.search.value.trim().toLowerCase();
     render();
-  });
-
-  elements.openOne.addEventListener("click", async () => {
-    await sendMessage(MESSAGE_TYPES.OPEN_SAVED_BATCH, { count: 1, remove: true });
-    await refresh();
-  });
-
-  elements.openThree.addEventListener("click", async () => {
-    await sendMessage(MESSAGE_TYPES.OPEN_SAVED_BATCH, { count: 3, remove: true });
-    await refresh();
   });
 
   elements.clearAll.addEventListener("click", async () => {
@@ -124,7 +112,7 @@ function renderRow(tab) {
   const actions = document.createElement("div");
   actions.className = "actions";
   actions.innerHTML = `
-    <button data-action="open" data-id="${tab.id}">Open</button>
+    <button data-action="open" data-id="${tab.id}" class="primary">Open</button>
     <button data-action="open-remove" data-id="${tab.id}">Open &amp; remove</button>
     <button data-action="remove" data-id="${tab.id}" class="danger">Remove</button>
   `;

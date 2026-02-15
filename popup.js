@@ -6,9 +6,9 @@ const UI_STORAGE_KEYS = {
 
 const HELP_TEXT = {
   "nudge-style": "Quiet keeps things subtle with badge updates only. Standard prompts when you pass your limit. Focused waits for a calmer moment before prompting.",
-  snooze: "Pauses tab-limit prompts for the selected duration.",
-  "saved-reminder": "Reminds you to review saved tabs when any are waiting.",
-  "reminder-interval": "Controls how often the saved-tabs reminder appears."
+  snooze: "Snooze pauses tab-limit prompts for the selected time. When it ends, prompts can resume if you are still over your limit.",
+  "saved-reminder": "Saved tabs reminder sends periodic reminders to review saved tabs, but only when you have saved tabs waiting.",
+  "reminder-interval": "Reminder interval sets how many days between saved-tab reminders."
 };
 
 const elements = {
@@ -154,8 +154,14 @@ function queueSettingsSave() {
 
 function updateStatusLine(status) {
   const { openTabs, settings, state } = status;
+  const overLimit = openTabs > settings.threshold;
 
-  let text = `Tabs open: ${openTabs} (limit ${settings.threshold})`;
+  let text = `${openTabs} of ${settings.threshold} tabs open`;
+
+  if (overLimit) {
+    text += " • Over limit";
+  }
+
   if (state?.snoozedUntil > Date.now()) {
     const until = new Date(state.snoozedUntil).toLocaleTimeString([], {
       hour: "numeric",
@@ -163,7 +169,9 @@ function updateStatusLine(status) {
     });
     text += ` • Snoozed until ${until}`;
   }
+
   elements.statusLine.textContent = text;
+  elements.statusLine.classList.toggle("is-breached", overLimit);
 }
 
 function updateCtaState(status) {
@@ -185,8 +193,8 @@ function updateCtaState(status) {
   }
 
   if (savedCount > 0) {
-    elements.openSaved.classList.add("is-emphasized");
-    elements.startReview.classList.add("is-deemphasized");
+    elements.startReview.classList.add("is-emphasized");
+    elements.openSaved.classList.add("is-deemphasized");
     return;
   }
 

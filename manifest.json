@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Tab Decision Assistant",
+  "name": "ORDO",
   "description": "Keep tabs manageable with neutral, user-controlled nudges.",
   "version": "0.1.0",
   "icons": {
@@ -15,7 +15,7 @@
     "type": "module"
   },
   "action": {
-    "default_title": "Tab Manager",
+    "default_title": "ORDO",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "assets/icons/icon-16.png",

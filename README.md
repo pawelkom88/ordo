@@ -1,4 +1,4 @@
-# Tab Decision Assistant
+# ORDO
 
 Chrome extension scaffold based on `/Users/pawelkomorkiewicz/Desktop/TAB.md`.
 

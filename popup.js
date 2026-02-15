@@ -98,7 +98,29 @@ function bindListeners() {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       closeHelpPopover();
+      window.close();
+      return;
     }
+
+    if (isTypingTarget(event.target)) {
+      return;
+    }
+
+    if (event.key === "Enter") {
+      event.preventDefault();
+      void elements.startReview.click();
+      return;
+    }
+
+    if (event.key === "v" || event.key === "V") {
+      if (elements.openSaved.disabled) {
+        return;
+      }
+      event.preventDefault();
+      void elements.openSaved.click();
+      return;
+    }
+
   });
 }
 
@@ -178,8 +200,11 @@ function updateCtaState(status) {
   const savedCount = status.savedCount || 0;
   const overLimit = status.openTabs > status.settings.threshold;
 
-  elements.openSaved.textContent =
-    savedCount > 0 ? `View saved tabs (${savedCount})` : "View saved tabs";
+  const openSavedText = elements.openSaved.querySelector("span");
+  if (openSavedText) {
+    openSavedText.textContent =
+      savedCount > 0 ? `View saved tabs (${savedCount})` : "View saved tabs";
+  }
   elements.openSaved.disabled = savedCount === 0;
   elements.openSaved.setAttribute("aria-disabled", String(savedCount === 0));
 
@@ -285,4 +310,11 @@ function sendMessage(type, payload = {}) {
       resolve(response.data);
     });
   });
+}
+
+function isTypingTarget(target) {
+  if (!(target instanceof HTMLElement)) {
+    return false;
+  }
+  return Boolean(target.closest('input, textarea, select, [contenteditable="true"]'));
 }

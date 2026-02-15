@@ -10,6 +10,7 @@ const elements = {
 
 let savedTabs = [];
 let query = "";
+let firstVisibleTabId = null;
 
 void init();
 
@@ -25,11 +26,7 @@ function bindListeners() {
   });
 
   elements.clearAll.addEventListener("click", async () => {
-    if (!window.confirm("Clear all saved tabs?")) {
-      return;
-    }
-    await sendMessage(MESSAGE_TYPES.CLEAR_SAVED_TABS);
-    await refresh();
+    await clearAllWithConfirm();
   });
 
   elements.list.addEventListener("click", (event) => {
@@ -45,6 +42,70 @@ function bindListeners() {
     }
 
     void handleRowAction(action, tabId);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/") {
+      if (isTypingTarget(event.target)) {
+        return;
+      }
+      event.preventDefault();
+      elements.search.focus();
+      elements.search.select();
+      return;
+    }
+
+    if (event.key === "c" || event.key === "C") {
+      if (isTypingTarget(event.target)) {
+        return;
+      }
+      event.preventDefault();
+      void clearAllWithConfirm();
+      return;
+    }
+
+    if (event.key === "Enter") {
+      if (isTypingTarget(event.target)) {
+        return;
+      }
+      if (!firstVisibleTabId) {
+        return;
+      }
+      event.preventDefault();
+      if (event.shiftKey) {
+        void handleRowAction("open-remove", firstVisibleTabId);
+      } else {
+        void handleRowAction("open", firstVisibleTabId);
+      }
+      return;
+    }
+
+    if (event.key === "o" || event.key === "O") {
+      if (isTypingTarget(event.target)) {
+        return;
+      }
+      if (!firstVisibleTabId) {
+        return;
+      }
+      event.preventDefault();
+      if (event.shiftKey) {
+        void handleRowAction("open-remove", firstVisibleTabId);
+      } else {
+        void handleRowAction("open", firstVisibleTabId);
+      }
+      return;
+    }
+
+    if (event.key === "r" || event.key === "R") {
+      if (isTypingTarget(event.target)) {
+        return;
+      }
+      if (!firstVisibleTabId) {
+        return;
+      }
+      event.preventDefault();
+      void removeFirstVisibleWithConfirm();
+    }
   });
 }
 
@@ -67,6 +128,7 @@ function render() {
   });
 
   elements.list.innerHTML = "";
+  firstVisibleTabId = visibleTabs[0]?.id || null;
   elements.emptyState.classList.toggle("hidden", visibleTabs.length > 0);
   if (visibleTabs.length === 0) {
     return;
@@ -112,9 +174,9 @@ function renderRow(tab) {
   const actions = document.createElement("div");
   actions.className = "actions";
   actions.innerHTML = `
-    <button data-action="open" data-id="${tab.id}" class="primary">Open</button>
-    <button data-action="open-remove" data-id="${tab.id}">Open &amp; remove</button>
-    <button data-action="remove" data-id="${tab.id}" class="danger">Remove</button>
+    <button data-action="open" data-id="${tab.id}" class="primary"><span>Open</span><kbd>O</kbd></button>
+    <button data-action="open-remove" data-id="${tab.id}"><span>Open &amp; remove</span><kbd>Shift+O</kbd></button>
+    <button data-action="remove" data-id="${tab.id}" class="danger"><span>Remove</span><kbd>R</kbd></button>
   `;
 
   row.append(meta, actions);
@@ -130,6 +192,24 @@ async function handleRowAction(action, tabId) {
     await sendMessage(MESSAGE_TYPES.REMOVE_SAVED_TAB, { id: tabId });
   }
 
+  await refresh();
+}
+
+async function removeFirstVisibleWithConfirm() {
+  if (!firstVisibleTabId) {
+    return;
+  }
+  if (!window.confirm("Remove the first visible saved tab?")) {
+    return;
+  }
+  await handleRowAction("remove", firstVisibleTabId);
+}
+
+async function clearAllWithConfirm() {
+  if (!window.confirm("Clear all saved tabs?")) {
+    return;
+  }
+  await sendMessage(MESSAGE_TYPES.CLEAR_SAVED_TABS);
   await refresh();
 }
 
@@ -156,4 +236,11 @@ function sendMessage(type, payload = {}) {
       resolve(response.data);
     });
   });
+}
+
+function isTypingTarget(target) {
+  if (!(target instanceof HTMLElement)) {
+    return false;
+  }
+  return Boolean(target.closest('input, textarea, select, [contenteditable="true"]'));
 }

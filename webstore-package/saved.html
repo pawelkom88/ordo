@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Saved Tabs</title>
+    <link rel="icon" type="image/png" href="assets/icons/icon-32.png" />
+    <link rel="stylesheet" href="saved.css" />
+  </head>
+  <body>
+    <main class="saved-page">
+      <header class="header">
+        <div class="brand">
+          <img src="assets/icons/ordo-logo.png" alt="ORDO logo" />
+          <h1>Saved tabs</h1>
+        </div>
+        <p>Open when ready, remove when done.</p>
+      </header>
+
+      <section class="toolbar">
+        <input id="search" type="search" placeholder="Search saved tabs" />
+        <div class="top-actions">
+          <button id="clear-all" type="button" class="danger"><span>Clear all</span><kbd>C</kbd></button>
+        </div>
+      </section>
+
+      <section id="empty-state" class="empty hidden">
+        <p>No saved tabs yet.</p>
+      </section>
+
+      <section id="saved-list"></section>
+    </main>
+
+    <script type="module" src="saved.js"></script>
+  </body>
+</html>

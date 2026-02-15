@@ -63,7 +63,18 @@ function bindListeners() {
 
   window.addEventListener("keydown", (event) => {
     if (!elements.completeView.classList.contains("hidden")) {
+      if (event.key === "o" || event.key === "O") {
+        event.preventDefault();
+        void elements.openSavedButton.click();
+        return;
+      }
+      if (event.key === "w" || event.key === "W" || event.key === "Enter") {
+        event.preventDefault();
+        void elements.closeWindowButton.click();
+        return;
+      }
       if (event.key === "Escape") {
+        event.preventDefault();
         window.close();
       }
       return;

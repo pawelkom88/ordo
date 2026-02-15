@@ -3,6 +3,15 @@
   "name": "ORDO",
   "description": "Keep tabs manageable with neutral, user-controlled nudges.",
   "version": "0.1.0",
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Open ORDO"
+    }
+  },
   "icons": {
     "16": "assets/icons/icon-16.png",
     "32": "assets/icons/icon-32.png",

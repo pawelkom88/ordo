@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ORDO - Tame Your Tabs</title>
+<script type='text/javascript' nonce='X0rQWi4HgkZwJloDPGE3HQ==' src='https://contribution.usercontent.google.com/AtO5_X-dp7uKxwHq-tWcapE3hD3dTvucGrXsP5kVnth-DhuYv4RTyKYSoXYD-gjtBRrJvTADsSgdQtKwbJOObNDDfwe94Mrz6aoT_3f77F8CIdfXZKj-EmGXBe35_SuVb_jtUeGcQRvdoZ1V-iInPFdrpl0-0p0TMw-SEHstKY00SrM6iITRzTwfX-TtxMk3vpT7z7yRc9qysMFqgG3NernbVlRmMYgKf4CwKz9JGWdas3Os8_QelbgcMGk61m8yTpBLu8Wu27grDbbgLuH5fJzM7gY9Sx_iZLzgoF5iNW1pUQSkm6342I0gXdSIvF65BTL0PEfIQLcPqSReh-CybKOemCfnqOD-oYnM_SkiyPB-y2NsEHMRDtlCoCMz5FHyPoU5IkGl1avmXzfEikJdcsQh1wOIfqpEFmpeGknzQ8SaN7JGE9-1hJ1dqhP_pVZMQXq0NK_PBtRbDmWSzo-e_1397FyeJnNZFf93LW8oZ6tYjDlyy3Cj697_x_sY3fDaSAMqIHpc7USf8wuNEn0ujkCTxZdmZhhsUuinFJn5FW6glFWV8xQwyK3pSQjXyPUqtJjvTAWdTjdzKJ9rPEsksmo37B86ilBkLmwzmgkaD4qJQGbGsnGjNpBmDr4jRyq9NWSSp2-21uAUuYvx6IkHa-SpTjGOwRm428snyyJgbwP2K1a5782p91NXN2TJwZcACWe6SgqgZJzzhJnJ-BNiba55r0O9h78fnAu1k1z2HYL0OI2pdSXuX5ehKQDxI23dLiR7TSip_h-kJobxsjo9jpjNF9_xmbDPp5TAlA'></script><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#5A978A",
+                        "accent-yellow": "#FFBD29",
+                        "accent-coral": "#DD6242",
+                        "background-light": "#f6f7f7",
+                        "background-dark": "#161c1a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .kbd-chip {
+            box-shadow: 0 2px 0 0 rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#131515] dark:text-gray-100">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Navigation -->
+<header class="fixed top-0 z-50 w-full border-b border-primary/10 bg-white/80 backdrop-blur-md dark:bg-background-dark/80">
+<div class="mx-auto flex max-w-[1100px] items-center justify-between px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="text-primary">
+<svg class="size-7" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"></path>
+</svg>
+</div>
+<span class="text-xl font-extrabold tracking-tight text-primary">ORDO</span>
+</div>
+<nav class="hidden items-center gap-8 md:flex">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#video-demo">Demo</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#speed">Speed</a>
+<button class="flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white transition-all hover:opacity-90 active:scale-95 shadow-sm">
+                        Add to Chrome
+                    </button>
+</nav>
+</div>
+</header>
+<!-- Hero Section -->
+<main class="flex flex-col items-center pt-32 pb-20 px-6">
+<div class="mx-auto max-w-[1100px] text-center">
+<!-- Large Logo Anchor -->
+<div class="mb-12 flex justify-center">
+<img alt="ORDO Logo" class="h-48 md:h-64 w-auto" src="{{DATA:IMAGE:IMAGE_4}}"/>
+</div>
+<h1 class="text-5xl font-black tracking-tight md:text-7xl mb-6 dark:text-white">
+                    Too many tabs again?
+                </h1>
+<p class="mx-auto max-w-2xl text-lg md:text-xl font-normal leading-relaxed text-[#6f7b79] dark:text-gray-400 mb-10">
+                    See what’s open, then keep, save for later, or close tabs in seconds. The cleanest way to declutter your workspace.
+                </p>
+<div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
+<button class="flex h-14 min-w-[200px] cursor-pointer items-center justify-center rounded-xl bg-primary px-8 text-lg font-bold text-white transition-all hover:shadow-lg hover:shadow-primary/20 active:scale-95">
+                        Add to Chrome
+                    </button>
+<a class="flex h-14 min-w-[200px] items-center justify-center gap-2 rounded-xl bg-white border border-primary/20 text-[#131515] text-lg font-bold transition-all hover:bg-background-light active:scale-95" href="#video-demo">
+<span class="material-symbols-outlined text-primary">play_circle</span>
+                        Watch 20s demo
+                    </a>
+</div>
+</div>
+</main><section class="w-full bg-white dark:bg-background-dark/50 py-24 border-y border-primary/5" id="video-demo">
+<div class="mx-auto max-w-[1100px] px-6 flex flex-col items-center text-center">
+<div class="mb-12">
+<h2 class="text-3xl font-bold tracking-tight mb-4">See ORDO in action</h2>
+<p class="text-lg text-[#6f7b79] dark:text-gray-400">A 20-second overview of the fastest tab manager.</p>
+</div>
+<div class="relative w-full max-w-4xl aspect-video rounded-3xl overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900 shadow-2xl border border-primary/10 group cursor-pointer">
+<div class="absolute inset-0 flex items-center justify-center bg-black/5 transition-colors group-hover:bg-black/0">
+<div class="flex size-24 items-center justify-center rounded-full bg-primary text-white shadow-xl transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-5xl fill-1">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-8 left-8 right-8 flex justify-between items-center opacity-60">
+<div class="flex gap-2">
+<div class="h-1 w-24 bg-primary/20 rounded-full"></div>
+<div class="h-1 w-12 bg-primary/10 rounded-full"></div>
+</div>
+<span class="text-xs font-bold text-primary tracking-widest uppercase">00:20</span>
+</div>
+</div>
+</div>
+</section>
+<!-- How it Works Strip -->
+
+<!-- Keyboard Speed Block -->
+<section class="mx-auto w-full max-w-[1100px] px-6 py-32" id="speed">
+<div class="flex flex-col md:flex-row items-center gap-16">
+<div class="flex-1">
+<h2 class="mb-6 text-4xl font-black tracking-tight md:text-5xl">Built for keyboard speed</h2>
+<p class="mb-10 text-lg leading-relaxed text-[#6f7b79] dark:text-gray-400">
+                        Handle tab decisions in seconds without moving your hands from the keyboard. ORDO is optimized for high-performance workflows.
+                    </p>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-gray-800 shadow-sm border border-primary/10 bg-primary/5 border-primary/20">
+<div class="kbd-chip flex size-10 items-center justify-center rounded-md border-b-2 border-gray-300 bg-background-light font-mono font-bold text-primary">K</div>
+<span class="text-sm font-semibold">Keep Tab</span>
+</div>
+<div class="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-gray-800 shadow-sm border border-primary/10 bg-accent-yellow/5 border-accent-yellow/20">
+<div class="kbd-chip flex size-10 items-center justify-center rounded-md border-b-2 border-gray-300 bg-background-light font-mono font-bold text-accent-yellow">S</div>
+<span class="text-sm font-semibold">Save for later</span>
+</div>
+<div class="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-gray-800 shadow-sm border border-primary/10 bg-accent-coral/5 border-accent-coral/20">
+<div class="kbd-chip flex size-10 items-center justify-center rounded-md border-b-2 border-gray-300 bg-background-light font-mono font-bold text-accent-coral">C</div>
+<span class="text-sm font-semibold">Close Tab</span>
+</div>
+<div class="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-gray-800 shadow-sm border border-primary/10">
+<div class="kbd-chip flex px-2 py-1 items-center justify-center rounded-md border-b-2 border-gray-300 bg-background-light font-mono font-bold text-primary">← / →</div>
+<span class="text-sm font-semibold">Navigate</span>
+</div>
+</div>
+</div>
+<div class="flex-1 w-full flex justify-center">
+<div class="relative w-full aspect-square max-w-md rounded-3xl bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center overflow-hidden border border-primary/20">
+<div class="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary via-transparent to-transparent"></div>
+<div class="flex gap-4 p-8">
+<!-- Visual representation of key interaction -->
+<div class="flex flex-col gap-4 items-center">
+<div class="w-32 h-40 bg-white rounded-xl shadow-2xl flex flex-col p-3 border border-primary/10">
+<div class="w-full h-24 bg-primary/10 rounded-lg mb-2"></div>
+<div class="w-2/3 h-3 bg-gray-100 rounded"></div>
+</div>
+<div class="kbd-chip flex size-12 items-center justify-center rounded-lg border-b-4 border-gray-300 bg-white text-xl font-bold text-primary">K</div>
+</div>
+</div>
+<div class="absolute bottom-8 text-sm font-medium text-primary/60 uppercase tracking-widest">Minimal Friction</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA section -->
+<section class="w-full bg-primary/5 py-32 px-6">
+<div class="mx-auto max-w-[1100px] text-center">
+<h2 class="mb-8 text-4xl font-black tracking-tight dark:text-white">Ready to clear the clutter?</h2>
+<div class="mb-8">
+<button class="mx-auto flex h-16 min-w-[280px] cursor-pointer items-center justify-center rounded-xl bg-primary px-10 text-xl font-bold text-white transition-all hover:shadow-xl hover:shadow-primary/30 active:scale-95">
+                        Add to Chrome
+                    </button>
+</div>
+<div class="flex flex-col items-center justify-center gap-6 md:flex-row text-sm font-medium text-[#6f7b79] dark:text-gray-400">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">person_off</span>
+                        No account
+                    </div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-accent-yellow text-base">bolt</span>
+                        No setup
+                    </div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-accent-coral text-base">lock</span>
+                        Runs locally in your browser
+                    </div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full bg-white dark:bg-background-dark py-12 px-6 border-t border-primary/5">
+<div class="mx-auto flex max-w-[1100px] flex-col items-center justify-between gap-8 md:flex-row">
+<div class="flex items-center gap-2 grayscale opacity-50">
+<div class="size-6">
+<img alt="ORDO Logo" class="h-full w-auto" src="{{DATA:IMAGE:IMAGE_4}}"/>
+</div>
+<span class="text-sm font-bold tracking-tight">ORDO</span>
+<span class="text-xs text-[#6f7b79]">© 2024</span>
+</div>
+<div class="flex items-center gap-10">
+<a class="text-sm font-medium text-[#6f7b79] hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="text-sm font-medium text-[#6f7b79] hover:text-primary transition-colors" href="#">Support</a>
+<a class="text-sm font-medium text-[#6f7b79] hover:text-primary transition-colors" href="#">Chrome Web Store</a>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

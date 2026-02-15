@@ -106,11 +106,18 @@
       <p class="promise">Nothing closes unless you choose.</p>
 
       <section class="cta-stack" aria-label="Primary actions">
-        <button id="start-review" type="button" class="cta-button cta-primary">Start review</button>
-        <button id="open-saved" type="button" class="cta-button cta-secondary">
-          View saved tabs
+        <button id="start-review" type="button" class="cta-button cta-primary">
+          <span>Start review</span>
+          <kbd>Enter</kbd>
         </button>
-        <button id="close-popup" type="button" class="cta-close">Close</button>
+        <button id="open-saved" type="button" class="cta-button cta-secondary">
+          <span>View saved tabs</span>
+          <kbd>V</kbd>
+        </button>
+        <button id="close-popup" type="button" class="cta-close">
+          <span>Close</span>
+          <kbd>Esc</kbd>
+        </button>
       </section>
     </main>
     <div id="help-popover" class="help-popover hidden" role="tooltip" aria-hidden="true">

@@ -1,0 +1,123 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.review {
+  padding: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.header p {
+  margin: 6px 0 0;
+  color: #4b5563;
+}
+
+.tab-card {
+  margin-top: 16px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.tab-card h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+#tab-domain {
+  margin: 0 0 6px;
+  color: #4b5563;
+  font-size: 13px;
+}
+
+#tab-url {
+  color: #2563eb;
+  text-decoration: none;
+  word-break: break-all;
+  font-size: 13px;
+}
+
+#tab-url:hover {
+  text-decoration: underline;
+}
+
+#opened-at {
+  margin: 10px 0 0;
+  color: #4b5563;
+  font-size: 12px;
+}
+
+.button-stack {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.action {
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 15px;
+  cursor: pointer;
+  background: #fff;
+}
+
+.action.keep {
+  border-color: #9ca3af;
+}
+
+.action.save {
+  border-color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.action.close {
+  border-color: #991b1b;
+  background: #fee2e2;
+}
+
+.footer {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #4b5563;
+  font-size: 13px;
+}
+
+.link-button {
+  border: 0;
+  background: transparent;
+  color: #1f2937;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.hidden {
+  display: none;
+}

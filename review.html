@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tab Decision Mode</title>
+    <link rel="icon" type="image/png" href="assets/icons/icon-32.png" />
+    <link rel="stylesheet" href="review.css" />
+  </head>
+  <body>
+    <main class="review">
+      <section id="active-view">
+        <header class="header">
+          <div class="brand">
+            <img src="assets/icons/tabby-logo.png" alt="Tab Manager logo" />
+            <h1>Decide this tab</h1>
+          </div>
+          <p id="progress">0 of 0</p>
+        </header>
+
+        <article class="tab-card">
+          <h2 id="tab-title">Loading...</h2>
+          <p id="tab-domain"></p>
+          <a id="tab-url" href="#" target="_blank" rel="noreferrer"></a>
+          <p id="opened-at"></p>
+        </article>
+
+        <div class="button-stack">
+          <button id="keep-btn" class="action keep">Keep open</button>
+          <button id="save-btn" class="action save">Save for later</button>
+          <button id="close-btn" class="action close">Close</button>
+        </div>
+
+        <footer class="footer">
+          <p>You can stop anytime.</p>
+          <button id="stop-btn" class="link-button">Stop</button>
+        </footer>
+      </section>
+
+      <section id="complete-view" class="hidden">
+        <header class="header">
+          <div class="brand">
+            <img src="assets/icons/tabby-logo.png" alt="Tab Manager logo" />
+            <h1>All set</h1>
+          </div>
+        </header>
+        <p id="completion-summary"></p>
+        <div class="button-stack">
+          <button id="open-saved-btn" class="action save">Open saved tabs</button>
+          <button id="close-window-btn" class="action keep">Close window</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="review.js"></script>
+  </body>
+</html>

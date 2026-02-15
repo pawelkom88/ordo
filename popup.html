@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tab Manager</title>
+    <link rel="icon" type="image/png" href="assets/icons/icon-32.png" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <header class="panel-header">
+        <div class="brand">
+          <img src="assets/icons/tabby-logo.png" alt="Tab Manager logo" />
+          <h1>Keep tabs manageable</h1>
+        </div>
+        <p id="status-line">Loading status...</p>
+      </header>
+
+      <section class="field">
+        <label for="threshold">Tab limit</label>
+        <div class="range-row">
+          <input id="threshold" type="range" min="5" max="50" />
+          <output id="threshold-value">15</output>
+        </div>
+      </section>
+
+      <section class="field">
+        <p class="label">Nudge style</p>
+        <div class="segmented">
+          <label>
+            <input type="radio" name="nudge-style" value="quiet" />
+            <span>Quiet</span>
+          </label>
+          <label>
+            <input type="radio" name="nudge-style" value="standard" />
+            <span>Standard</span>
+          </label>
+          <label>
+            <input type="radio" name="nudge-style" value="focused" />
+            <span>Focused</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="field field-inline">
+        <label for="snooze-minutes">Snooze</label>
+        <select id="snooze-minutes">
+          <option value="15">15 min</option>
+          <option value="30">30 min</option>
+          <option value="60">60 min</option>
+          <option value="120">120 min</option>
+        </select>
+      </section>
+
+      <section class="field field-inline">
+        <label for="saved-reminder-enabled">Saved tabs reminder</label>
+        <input id="saved-reminder-enabled" type="checkbox" />
+      </section>
+
+      <section class="field field-inline">
+        <label for="saved-reminder-days">Reminder interval (days)</label>
+        <input id="saved-reminder-days" type="number" min="1" max="30" />
+      </section>
+
+      <p class="promise">Nothing closes unless you choose.</p>
+
+      <div class="actions">
+        <button id="done" type="button">Done</button>
+      </div>
+
+      <nav class="links">
+        <button id="start-review" type="button" class="link-button">Start deciding now</button>
+        <button id="open-saved" type="button" class="link-button">Open saved tabs</button>
+      </nav>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

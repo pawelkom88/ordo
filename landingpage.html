@@ -1,14 +1,23 @@
 <!DOCTYPE html>
-
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>ORDO - Tame Your Tabs</title>
-<script type='text/javascript' nonce='X0rQWi4HgkZwJloDPGE3HQ==' src='https://contribution.usercontent.google.com/AtO5_X-dp7uKxwHq-tWcapE3hD3dTvucGrXsP5kVnth-DhuYv4RTyKYSoXYD-gjtBRrJvTADsSgdQtKwbJOObNDDfwe94Mrz6aoT_3f77F8CIdfXZKj-EmGXBe35_SuVb_jtUeGcQRvdoZ1V-iInPFdrpl0-0p0TMw-SEHstKY00SrM6iITRzTwfX-TtxMk3vpT7z7yRc9qysMFqgG3NernbVlRmMYgKf4CwKz9JGWdas3Os8_QelbgcMGk61m8yTpBLu8Wu27grDbbgLuH5fJzM7gY9Sx_iZLzgoF5iNW1pUQSkm6342I0gXdSIvF65BTL0PEfIQLcPqSReh-CybKOemCfnqOD-oYnM_SkiyPB-y2NsEHMRDtlCoCMz5FHyPoU5IkGl1avmXzfEikJdcsQh1wOIfqpEFmpeGknzQ8SaN7JGE9-1hJ1dqhP_pVZMQXq0NK_PBtRbDmWSzo-e_1397FyeJnNZFf93LW8oZ6tYjDlyy3Cj697_x_sY3fDaSAMqIHpc7USf8wuNEn0ujkCTxZdmZhhsUuinFJn5FW6glFWV8xQwyK3pSQjXyPUqtJjvTAWdTjdzKJ9rPEsksmo37B86ilBkLmwzmgkaD4qJQGbGsnGjNpBmDr4jRyq9NWSSp2-21uAUuYvx6IkHa-SpTjGOwRm428snyyJgbwP2K1a5782p91NXN2TJwZcACWe6SgqgZJzzhJnJ-BNiba55r0O9h78fnAu1k1z2HYL0OI2pdSXuX5ehKQDxI23dLiR7TSip_h-kJobxsjo9jpjNF9_xmbDPp5TAlA'></script><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ORDO - Tame Your Tabs</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet"
+    />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet"
+    />
+    <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
@@ -31,9 +40,10 @@
                     },
                 },
             },
+            plugins: [],
         }
     </script>
-<style>
+    <style>
         body {
             font-family: 'Inter', sans-serif;
             scroll-behavior: smooth;
@@ -41,36 +51,128 @@
         .kbd-chip {
             box-shadow: 0 2px 0 0 rgba(0,0,0,0.1);
         }
+        
+        /* Enhanced button hover transitions */
+        button, a[class*="cursor-pointer"] {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            display: inline-block !important;
+        }
+        
+        button:hover, a[class*="cursor-pointer"]:hover {
+            scale: 1.05;
+        }
+        
+        /* Specific styles for different button types */
+        .bg-primary:hover {
+            background-color: #4a7d6f !important;
+        }
+        
+        .bg-white\/90:hover {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+        }
     </style>
+    <script>
+      function playVideo() {
+        const video = document.getElementById('demo-video-player');
+        const thumbnail = video.previousElementSibling;
+
+        // Check if video sources exist
+        const mp4Source = video.querySelector('source[type="video/mp4"]');
+        const videoSrc = mp4Source ? mp4Source.src : null;
+
+        if (!videoSrc || videoSrc.includes('undefined')) {
+          // Show fallback message if video doesn't exist
+          const videoContainer = video.parentElement;
+          videoContainer.innerHTML = `
+            <div class="flex items-center justify-center h-full bg-gray-100 rounded-3xl p-8">
+              <div class="text-center">
+                <div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <span class="material-symbols-outlined text-primary text-2xl">video_library</span>
+                </div>
+                <h3 class="text-lg font-semibold mb-2">Video Coming Soon</h3>
+                <p class="text-gray-600">The ORDO demo video will be available shortly.</p>
+                <button class="mt-4 bg-primary text-white px-6 py-2 rounded-full text-sm font-semibold hover:bg-primary/90 transition-all duration-300 ease-out hover:transform hover:translateY-[-2px] hover:shadow-lg">
+                  Notify Me When Available
+                </button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        // Hide thumbnail, show video
+        thumbnail.classList.add('hidden');
+        video.classList.remove('hidden');
+
+        // Play video with error handling
+        video.play().catch(error => {
+          console.error('Video play failed:', error);
+          // Show fallback message
+          video.parentElement.innerHTML = `
+            <div class="flex items-center justify-center h-full bg-gray-100 rounded-3xl p-8">
+              <div class="text-center">
+                <p class="text-gray-600">Video unavailable at the moment.</p>
+                <button class="mt-2 text-primary hover:underline transition-all duration-300 ease-out hover:transform hover:translateY-[-1px]">Try Again</button>
+              </div>
+            </div>
+          `;
+        });
+
+        // Scroll video into view smoothly
+        video.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      // Enhanced error handling for video element
+      document.addEventListener('DOMContentLoaded', function() {
+        // Set current year in footer
+        const footerYear = document.getElementById('footer-year');
+        if (footerYear) {
+          footerYear.textContent = new Date().getFullYear();
+        }
+        
+        const videoElement = document.getElementById('demo-video-player');
+        if (videoElement) {
+          videoElement.addEventListener('error', () => {
+            const videoContainer = videoElement.parentElement;
+            videoContainer.innerHTML = `
+              <div class="flex items-center justify-center h-full bg-gray-100 rounded-3xl p-8">
+                <div class="text-center">
+                  <div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                    <span class="material-symbols-outlined text-primary text-2xl">video_library</span>
+                  </div>
+                  <h3 class="text-lg font-semibold mb-2">Video Coming Soon</h3>
+                  <p class="text-gray-600">The ORDO demo video will be available shortly.</p>
+                </div>
+              </div>
+            `;
+          });
+        }
+      });
+    </script>
 </head>
 <body class="bg-background-light dark:bg-background-dark text-[#131515] dark:text-gray-100">
-<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
-<!-- Navigation -->
-<header class="fixed top-0 z-50 w-full border-b border-primary/10 bg-white/80 backdrop-blur-md dark:bg-background-dark/80">
-<div class="mx-auto flex max-w-[1100px] items-center justify-between px-6 py-4">
-<div class="flex items-center gap-2">
-<div class="text-primary">
-<svg class="size-7" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-<path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"></path>
-</svg>
-</div>
-<span class="text-xl font-extrabold tracking-tight text-primary">ORDO</span>
-</div>
-<nav class="hidden items-center gap-8 md:flex">
-<a class="text-sm font-medium hover:text-primary transition-colors" href="#video-demo">Demo</a>
-<a class="text-sm font-medium hover:text-primary transition-colors" href="#speed">Speed</a>
-<button class="flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white transition-all hover:opacity-90 active:scale-95 shadow-sm">
-                        Add to Chrome
-                    </button>
-</nav>
-</div>
-</header>
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+        <!-- Navigation -->
+        <header class="fixed top-0 z-50 w-full border-b border-primary/10 bg-white/80 backdrop-blur-md dark:bg-background-dark/80">
+            <div class="mx-auto flex max-w-[1100px] items-center justify-between px-6 py-4">
+                    <img alt="ORDO Logo - A tab management browser extension" class="w-24" src="./assets/icons/ordo-mini-logo.webp"/>
+                <nav class="hidden items-center gap-8 md:flex">
+
+
+                    <a href="https://chrome.google.com/webstore/detail/ordo-tab-manager/" target="_blank" class="block mx-auto cursor-pointer w-48" aria-label="Add to Chrome" >
+                        <img src="./assets/icons/ordo-accent-btn.webp" alt="ORDO Logo - A tab management browser extension">
+                    </a>
+
+                    
+                </nav>
+            </div>
+        </header>
 <!-- Hero Section -->
-<main class="flex flex-col items-center pt-32 pb-20 px-6">
-<div class="mx-auto max-w-[1100px] text-center">
+        <main class="flex flex-col items-center pt-32 pb-20 px-6">
+            <section class="mx-auto max-w-[1100px] text-center">
 <!-- Large Logo Anchor -->
 <div class="mb-12 flex justify-center">
-<img alt="ORDO Logo" class="h-48 md:h-64 w-auto" src="{{DATA:IMAGE:IMAGE_4}}"/>
+<img alt="ORDO Logo - A tab management browser extension" class="h-48 md:h-64 w-auto" src="./assets/icons/ordo-logo.webp"/>
 </div>
 <h1 class="text-5xl font-black tracking-tight md:text-7xl mb-6 dark:text-white">
                     Too many tabs again?
@@ -79,36 +181,62 @@
                     See what’s open, then keep, save for later, or close tabs in seconds. The cleanest way to declutter your workspace.
                 </p>
 <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
-<button class="flex h-14 min-w-[200px] cursor-pointer items-center justify-center rounded-xl bg-primary px-8 text-lg font-bold text-white transition-all hover:shadow-lg hover:shadow-primary/20 active:scale-95">
-                        Add to Chrome
-                    </button>
-<a class="flex h-14 min-w-[200px] items-center justify-center gap-2 rounded-xl bg-white border border-primary/20 text-[#131515] text-lg font-bold transition-all hover:bg-background-light active:scale-95" href="#video-demo">
-<span class="material-symbols-outlined text-primary">play_circle</span>
-                        Watch 20s demo
+
+    <a href="https://chrome.google.com/webstore/detail/ordo-tab-manager/" target="_blank" class="block cursor-pointer w-48 scale-95" aria-label="Add to Chrome" >
+        <img src="./assets/icons/ordo-cta-btn.webp" alt="ORDO Logo - A tab management browser extension">
+    </a>
+<a class="cursor-pointer w-48" href="#video-demo">
+    <img src="./assets/icons/ordo-secondary-btn.webp" alt="ORDO - A watch 20s demo">
                     </a>
 </div>
-</div>
-</main><section class="w-full bg-white dark:bg-background-dark/50 py-24 border-y border-primary/5" id="video-demo">
+</section>
+        </main>
+        <main>
+            <section class="w-full bg-white dark:bg-background-dark/50 py-24 border-y border-primary/5" id="video-demo">
 <div class="mx-auto max-w-[1100px] px-6 flex flex-col items-center text-center">
 <div class="mb-12">
 <h2 class="text-3xl font-bold tracking-tight mb-4">See ORDO in action</h2>
 <p class="text-lg text-[#6f7b79] dark:text-gray-400">A 20-second overview of the fastest tab manager.</p>
 </div>
-<div class="relative w-full max-w-4xl aspect-video rounded-3xl overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900 shadow-2xl border border-primary/10 group cursor-pointer">
-<div class="absolute inset-0 flex items-center justify-center bg-black/5 transition-colors group-hover:bg-black/0">
-<div class="flex size-24 items-center justify-center rounded-full bg-primary text-white shadow-xl transition-transform group-hover:scale-110">
-<span class="material-symbols-outlined text-5xl fill-1">play_arrow</span>
-</div>
-</div>
-<div class="absolute bottom-8 left-8 right-8 flex justify-between items-center opacity-60">
-<div class="flex gap-2">
-<div class="h-1 w-24 bg-primary/20 rounded-full"></div>
-<div class="h-1 w-12 bg-primary/10 rounded-full"></div>
-</div>
-<span class="text-xs font-bold text-primary tracking-widest uppercase">00:20</span>
-</div>
-</div>
-</div>
+<div class="relative rounded-3xl overflow-hidden shadow-2xl bg-black">
+          <!-- Video Thumbnail with Play Button -->
+          <div class="relative aspect-video">
+            <img 
+              src="./assets/icons/ordo-video-poster.webp" 
+              alt="ORDO tab manager demo video thumbnail"
+              class="w-full h-full object-cover rounded-3xl"
+              onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODU0IiBoZWlnaHQ9IjQ4MCIgdmlld0JveD0iMCAwIDg1NCA0ODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI4NTQiIGhlaWdodD0iNDgwIiBmaWxsPSIjNUE5NzhBIi8+Cjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIyNCIgZm9udC1mYW1pbHk9IkFyaWFsIj5PcmRvIFRhYiBEZW1vPC90ZXh0Pgo8L3N2Zz4=';"
+            />
+            <div class="absolute inset-0 bg-black/30 flex items-center justify-center rounded-3xl">
+              <button 
+                class="w-20 h-20 bg-white/90 rounded-full flex items-center justify-center hover:bg-white transition-all duration-300 ease-out hover:scale-110 hover:transform hover:translateY-[-2px] hover:shadow-xl group"
+                onclick="playVideo()"
+                aria-label="Play ORDO demo video"
+              >
+                <svg class="w-8 h-8 text-primary ml-1" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Video Element (hidden by default) -->
+          <video 
+            id="demo-video-player"
+            class="w-full aspect-video hidden rounded-3xl"
+            controls
+            preload="auto"
+            poster="./assets/icons/ordo-video-poster.webp"
+          >
+            <source src="./assets/videos/ordo-demo.mp4" type="video/mp4">
+            <source src="./assets/videos/ordo-demo.webm" type="video/webm">
+            <p>
+              Your browser does not support the video. 
+              <a href="./assets/videos/ordo-demo.mp4">Download the video</a> to watch.
+            </p>
+          </video>
+        </div>
+        </div>
 </section>
 <!-- How it Works Strip -->
 
@@ -118,26 +246,26 @@
 <div class="flex-1">
 <h2 class="mb-6 text-4xl font-black tracking-tight md:text-5xl">Built for keyboard speed</h2>
 <p class="mb-10 text-lg leading-relaxed text-[#6f7b79] dark:text-gray-400">
-                        Handle tab decisions in seconds without moving your hands from the keyboard. ORDO is optimized for high-performance workflows.
+    Instant decisions, keyboard-first. ORDO is engineered for speed and flow.
                     </p>
 <div class="grid grid-cols-2 gap-4">
-<div class="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-gray-800 shadow-sm border border-primary/10 bg-primary/5 border-primary/20">
-<div class="kbd-chip flex size-10 items-center justify-center rounded-md border-b-2 border-gray-300 bg-background-light font-mono font-bold text-primary">K</div>
-<span class="text-sm font-semibold">Keep Tab</span>
-</div>
-<div class="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-gray-800 shadow-sm border border-primary/10 bg-accent-yellow/5 border-accent-yellow/20">
-<div class="kbd-chip flex size-10 items-center justify-center rounded-md border-b-2 border-gray-300 bg-background-light font-mono font-bold text-accent-yellow">S</div>
-<span class="text-sm font-semibold">Save for later</span>
-</div>
-<div class="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-gray-800 shadow-sm border border-primary/10 bg-accent-coral/5 border-accent-coral/20">
-<div class="kbd-chip flex size-10 items-center justify-center rounded-md border-b-2 border-gray-300 bg-background-light font-mono font-bold text-accent-coral">C</div>
-<span class="text-sm font-semibold">Close Tab</span>
-</div>
-<div class="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-gray-800 shadow-sm border border-primary/10">
-<div class="kbd-chip flex px-2 py-1 items-center justify-center rounded-md border-b-2 border-gray-300 bg-background-light font-mono font-bold text-primary">← / →</div>
-<span class="text-sm font-semibold">Navigate</span>
-</div>
-</div>
+                    <article class="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-gray-800 shadow-sm border border-primary/10 bg-primary/5 border-primary/20">
+                        <div class="kbd-chip flex size-10 items-center justify-center rounded-md border-b-2 border-gray-300 bg-background-light font-mono font-bold text-primary">K</div>
+                        <span class="text-sm font-semibold">Keep Tab</span>
+                    </article>
+                    <article class="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-gray-800 shadow-sm border border-primary/10 bg-accent-yellow/5 border-accent-yellow/20">
+                        <div class="kbd-chip flex size-10 items-center justify-center rounded-md border-b-2 border-gray-300 bg-background-light font-mono font-bold text-accent-yellow">S</div>
+                        <span class="text-sm font-semibold">Save for later</span>
+                    </article>
+                    <article class="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-gray-800 shadow-sm border border-primary/10 bg-accent-coral/5 border-accent-coral/20">
+                        <div class="kbd-chip flex size-10 items-center justify-center rounded-md border-b-2 border-gray-300 bg-background-light font-mono font-bold text-accent-coral">C</div>
+                        <span class="text-sm font-semibold">Close Tab</span>
+                    </article>
+                    <article class="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-gray-800 shadow-sm border border-primary/10">
+                        <div class="kbd-chip flex px-2 py-1 items-center justify-center rounded-md border-b-2 border-gray-300 bg-background-light font-mono font-bold text-primary">← / →</div>
+                        <span class="text-sm font-semibold">Navigate</span>
+                    </article>
+                </div>
 </div>
 <div class="flex-1 w-full flex justify-center">
 <div class="relative w-full aspect-square max-w-md rounded-3xl bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center overflow-hidden border border-primary/20">
@@ -162,9 +290,9 @@
 <div class="mx-auto max-w-[1100px] text-center">
 <h2 class="mb-8 text-4xl font-black tracking-tight dark:text-white">Ready to clear the clutter?</h2>
 <div class="mb-8">
-<button class="mx-auto flex h-16 min-w-[280px] cursor-pointer items-center justify-center rounded-xl bg-primary px-10 text-xl font-bold text-white transition-all hover:shadow-xl hover:shadow-primary/30 active:scale-95">
-                        Add to Chrome
-                    </button>
+    <a href="https://chrome.google.com/webstore/detail/ordo-tab-manager/" target="_blank" class="block mx-auto cursor-pointer w-48" aria-label="Add to Chrome" >
+        <img src="./assets/icons/ordo-cta-btn.webp" alt="ORDO Logo - A tab management browser extension">
+    </a>
 </div>
 <div class="flex flex-col items-center justify-center gap-6 md:flex-row text-sm font-medium text-[#6f7b79] dark:text-gray-400">
 <div class="flex items-center gap-2">
@@ -181,23 +309,23 @@
                     </div>
 </div>
 </div>
-</section>
-<!-- Footer -->
-<footer class="w-full bg-white dark:bg-background-dark py-12 px-6 border-t border-primary/5">
+            </section>
+        </main>
+        <!-- Footer -->
+        <footer class="w-full bg-white dark:bg-background-dark py-12 px-6 border-t border-primary/5">
 <div class="mx-auto flex max-w-[1100px] flex-col items-center justify-between gap-8 md:flex-row">
-<div class="flex items-center gap-2 grayscale opacity-50">
-<div class="size-6">
-<img alt="ORDO Logo" class="h-full w-auto" src="{{DATA:IMAGE:IMAGE_4}}"/>
-</div>
-<span class="text-sm font-bold tracking-tight">ORDO</span>
-<span class="text-xs text-[#6f7b79]">© 2024</span>
-</div>
-<div class="flex items-center gap-10">
-<a class="text-sm font-medium text-[#6f7b79] hover:text-primary transition-colors" href="#">Privacy</a>
-<a class="text-sm font-medium text-[#6f7b79] hover:text-primary transition-colors" href="#">Support</a>
-<a class="text-sm font-medium text-[#6f7b79] hover:text-primary transition-colors" href="#">Chrome Web Store</a>
-</div>
-</div>
+                <div class="flex items-center gap-2 grayscale opacity-50">
+                    <div class="size-6">
+                        <img alt="ORDO Logo" class="h-full w-auto" src="./assets/icons/ordo-mini-logo.webp"/>
+                    </div>
+                    <span class="text-sm font-bold tracking-tight">ORDO</span>
+                    <span id="footer-year" class="text-xs text-[#6f7b79">©</span>
+                </div>
+                <nav class="flex items-center gap-10">
+                    <a class="text-sm font-medium text-[#6f7b79] hover:text-primary transition-colors" href="policy.html">Policy</a>
+                    <a class="text-sm font-medium text-[#6f7b79] hover:text-primary transition-colors" href="https://chromewebstore.google.com/" target="_blank">Chrome Web Store</a>
+                </nav>
+            </div>
 </footer>
 </div>
 </body></html>

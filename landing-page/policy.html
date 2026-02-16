@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ORDO - Privacy Policy</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet"
+    />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#5A978A",
+                        "accent-yellow": "#FFBD29",
+                        "accent-coral": "#DD6242",
+                        "background-light": "#f6f7f7",
+                        "background-dark": "#161c1a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+            plugins: [],
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        /* Enhanced button hover transitions */
+        button, a[class*="cursor-pointer"] {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            display: inline-block !important;
+        }
+        
+        button:hover, a[class*="cursor-pointer"]:hover {
+            scale: 1.05;
+        }
+        
+        /* Specific styles for different button types */
+        .bg-primary:hover {
+            background-color: #4a7d6f !important;
+        }
+        
+        .bg-white\/90:hover {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+        }
+    </style>
+    <script>
+      // Set current year in footer
+      document.addEventListener('DOMContentLoaded', function() {
+        const footerYear = document.getElementById('footer-year');
+        if (footerYear) {
+          footerYear.textContent = new Date().getFullYear();
+        }
+      });
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#131515] dark:text-gray-100">
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+        <!-- Navigation -->
+        <header class="fixed top-0 z-50 w-full border-b border-primary/10 bg-white/80 backdrop-blur-md dark:bg-background-dark/80">
+            <div class="mx-auto flex max-w-[1100px] items-center justify-between px-6 py-4">
+                <a href="index.html" class="flex items-center gap-2">
+                    <img alt="ORDO Logo - A tab management browser extension" class="w-24" src="./assets/icons/ordo-mini-logo.webp"/>
+                </a>
+                <nav class="hidden items-center gap-8 md:flex">
+                    <a href="https://chrome.google.com/webstore/detail/ordo-tab-manager/" target="_blank" class="block mx-auto cursor-pointer w-48" aria-label="Add to Chrome" >
+                        <img src="./assets/icons/ordo-accent-btn.webp" alt="ORDO Logo - A tab management browser extension">
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex flex-col items-center pt-32 pb-20 px-6">
+            <div class="mx-auto max-w-4xl w-full">
+                <!-- Header -->
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl font-black tracking-tight md:text-5xl mb-4 dark:text-white">
+                        Privacy Policy
+                    </h1>
+                    <p class="text-lg text-[#6f7b79] dark:text-gray-400">
+                        Effective date: February 15, 2026
+                    </p>
+                </div>
+
+                <!-- Privacy Policy Content -->
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-primary/10 p-8 md:p-12">
+                    
+                    <!-- Introduction -->
+                    <section class="mb-10">
+                        <p class="text-lg leading-relaxed text-[#131515] dark:text-gray-200">
+                            ORDO is a Chrome extension that helps you review, save, and close browser tabs.
+                        </p>
+                    </section>
+
+                    <!-- What data ORDO accesses -->
+                    <section class="mb-10">
+                        <h2 class="text-2xl font-bold mb-4 text-primary dark:text-primary/90 flex items-center gap-2">
+                            <span class="material-symbols-outlined">data_object</span>
+                            What data ORDO accesses
+                        </h2>
+                        <p class="mb-4 text-[#131515] dark:text-gray-200">
+                            ORDO accesses the following browser data to work:
+                        </p>
+                        <ul class="space-y-3 ml-6">
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary text-sm mt-1">tab</span>
+                                <span class="text-[#131515] dark:text-gray-200">Open tab metadata (<code class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded text-sm">title</code>, <code class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded text-sm">url</code>, tab id, tab state)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary text-sm mt-1">bookmark</span>
+                                <span class="text-[#131515] dark:text-gray-200">Tabs you choose to save for later (<code class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded text-sm">title</code>, <code class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded text-sm">url</code>, <code class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded text-sm">savedAt</code>, domain)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary text-sm mt-1">settings</span>
+                                <span class="text-[#131515] dark:text-gray-200">Extension settings (tab limit, nudge style, snooze, reminder interval)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary text-sm mt-1">info</span>
+                                <span class="text-[#131515] dark:text-gray-200">Basic extension state (snooze status, reminder state, review session progress)</span>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- How data is used -->
+                    <section class="mb-10">
+                        <h2 class="text-2xl font-bold mb-4 text-primary dark:text-primary/90 flex items-center gap-2">
+                            <span class="material-symbols-outlined">build</span>
+                            How data is used
+                        </h2>
+                        <p class="mb-4 text-[#131515] dark:text-gray-200">
+                            Data is used only to provide extension features:
+                        </p>
+                        <ul class="space-y-3 ml-6">
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-accent-yellow text-sm mt-1">visibility</span>
+                                <span class="text-[#131515] dark:text-gray-200">Show your current tab count and tab-limit nudges</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-accent-yellow text-sm mt-1">rate_review</span>
+                                <span class="text-[#131515] dark:text-gray-200">Run review flow (keep, save, close decisions)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-accent-yellow text-sm mt-1">bookmark</span>
+                                <span class="text-[#131515] dark:text-gray-200">Store and display your saved tabs</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-accent-yellow text-sm mt-1">notifications</span>
+                                <span class="text-[#131515] dark:text-gray-200">Send local reminder notifications</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-accent-yellow text-sm mt-1">keyboard</span>
+                                <span class="text-[#131515] dark:text-gray-200">Apply your settings and keyboard shortcut behavior</span>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- Data storage -->
+                    <section class="mb-10">
+                        <h2 class="text-2xl font-bold mb-4 text-primary dark:text-primary/90 flex items-center gap-2">
+                            <span class="material-symbols-outlined">storage</span>
+                            Data storage
+                        </h2>
+                        <ul class="space-y-3 ml-6">
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary text-sm mt-1">computer</span>
+                                <span class="text-[#131515] dark:text-gray-200">Data is stored locally in Chrome extension storage on your device.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary text-sm mt-1">cloud_off</span>
+                                <span class="text-[#131515] dark:text-gray-200">ORDO does not run a backend service for user data.</span>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- Data sharing and selling -->
+                    <section class="mb-10">
+                        <h2 class="text-2xl font-bold mb-4 text-primary dark:text-primary/90 flex items-center gap-2">
+                            <span class="material-symbols-outlined">share_off</span>
+                            Data sharing and selling
+                        </h2>
+                        <ul class="space-y-3 ml-6">
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-accent-coral text-sm mt-1">money_off</span>
+                                <span class="text-[#131515] dark:text-gray-200">ORDO does not sell personal data.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-accent-coral text-sm mt-1">no_accounts</span>
+                                <span class="text-[#131515] dark:text-gray-200">ORDO does not share your data with third parties.</span>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- Data transmission -->
+                    <section class="mb-10">
+                        <h2 class="text-2xl font-bold mb-4 text-primary dark:text-primary/90 flex items-center gap-2">
+                            <span class="material-symbols-outlined">wifi_off</span>
+                            Data transmission
+                        </h2>
+                        <ul class="space-y-3 ml-6">
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary text-sm mt-1">lock</span>
+                                <span class="text-[#131515] dark:text-gray-200">ORDO does not transmit your tab data to external servers.</span>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- Permissions used -->
+                    <section class="mb-10">
+                        <h2 class="text-2xl font-bold mb-4 text-primary dark:text-primary/90 flex items-center gap-2">
+                            <span class="material-symbols-outlined">security</span>
+                            Permissions used
+                        </h2>
+                        <ul class="space-y-3 ml-6">
+                            <li class="flex items-start gap-3">
+                                <code class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded text-sm font-mono">tabs</code>
+                                <span class="text-[#131515] dark:text-gray-200">Read tab info and perform tab actions you trigger.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <code class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded text-sm font-mono">storage</code>
+                                <span class="text-[#131515] dark:text-gray-200">Save extension settings, state, and saved tabs locally.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <code class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded text-sm font-mono">notifications</code>
+                                <span class="text-[#131515] dark:text-gray-200">Show local reminders and prompts.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <code class="bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded text-sm font-mono">alarms</code>
+                                <span class="text-[#131515] dark:text-gray-200">Schedule snooze and reminder timing.</span>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- Your choices -->
+                    <section class="mb-10">
+                        <h2 class="text-2xl font-bold mb-4 text-primary dark:text-primary/90 flex items-center gap-2">
+                            <span class="material-symbols-outlined">settings_applications</span>
+                            Your choices
+                        </h2>
+                        <ul class="space-y-3 ml-6">
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-accent-yellow text-sm mt-1">check_circle</span>
+                                <span class="text-[#131515] dark:text-gray-200">You control tab actions: nothing is closed unless you choose.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-accent-yellow text-sm mt-1">check_circle</span>
+                                <span class="text-[#131515] dark:text-gray-200">You can clear saved tabs at any time.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-accent-yellow text-sm mt-1">check_circle</span>
+                                <span class="text-[#131515] dark:text-gray-200">You can remove the extension to stop all data use.</span>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- Contact -->
+                    <section class="bg-primary/5 rounded-xl p-6 border border-primary/20">
+                        <h2 class="text-2xl font-bold mb-4 text-primary dark:text-primary/90 flex items-center gap-2">
+                            <span class="material-symbols-outlined">contact_mail</span>
+                            Contact
+                        </h2>
+                        <p class="text-[#131515] dark:text-gray-200">
+                            For privacy questions, contact: <a href="mailto:support@ordo-tabs.com" class="text-primary hover:underline font-medium">support@ordo-tabs.com</a>
+                        </p>
+                    </section>
+                </div>
+
+                <!-- Back to Home -->
+                <div class="text-center mt-12">
+                    <a href="index.html" class="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-medium transition-colors">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                        Back to Home
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="w-full bg-white dark:bg-background-dark py-12 px-6 border-t border-primary/5">
+            <div class="mx-auto flex max-w-[1100px] flex-col items-center justify-between gap-8 md:flex-row">
+                <div class="flex items-center gap-2 grayscale opacity-50">
+                    <div class="size-6">
+                        <img alt="ORDO Logo" class="h-full w-auto" src="./assets/icons/ordo-mini-logo.webp"/>
+                    </div>
+                    <span class="text-sm font-bold tracking-tight">ORDO</span>
+                    <span id="footer-year" class="text-xs text-[#6f7b79">©</span>
+                </div>
+                <nav class="flex items-center gap-10">
+                    <a class="text-sm font-medium text-[#6f7b79] hover:text-primary transition-colors" href="policy.html">Privacy</a>
+                    <a class="text-sm font-medium text-[#6f7b79] hover:text-primary transition-colors" href="https://chrome.google.com/webstore/detail/ordo-tab-manager/" target="_blank">Chrome Web Store</a>
+                </nav>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

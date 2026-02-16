@@ -152,6 +152,18 @@ body {
   border-radius: 18px;
   padding: 18px 20px;
   box-shadow: 0 2px 10px rgba(94, 110, 149, 0.08);
+  transition:
+    border-color 130ms ease,
+    box-shadow 130ms ease,
+    transform 130ms ease;
+}
+
+.row.is-shortcut-focus {
+  border-color: rgba(63, 123, 111, 0.65);
+  box-shadow:
+    0 0 0 3px rgba(90, 151, 138, 0.25),
+    0 12px 24px rgba(63, 123, 111, 0.18);
+  transform: translateY(-1px);
 }
 
 .row + .row {

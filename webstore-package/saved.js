@@ -11,6 +11,8 @@ const elements = {
 let savedTabs = [];
 let query = "";
 let firstVisibleTabId = null;
+let visibleTabIds = [];
+let keyboardFocusedTabId = null;
 let shouldCloseWhenEmpty = false;
 
 void init();
@@ -74,14 +76,15 @@ function bindListeners() {
       if (isTypingTarget(event.target)) {
         return;
       }
-      if (!firstVisibleTabId) {
+      const activeTabId = getActiveTabId();
+      if (!activeTabId) {
         return;
       }
       event.preventDefault();
       if (event.shiftKey) {
-        void handleRowAction("open-remove", firstVisibleTabId);
+        void handleRowAction("open-remove", activeTabId);
       } else {
-        void handleRowAction("open", firstVisibleTabId);
+        void handleRowAction("open", activeTabId);
       }
       return;
     }
@@ -90,14 +93,15 @@ function bindListeners() {
       if (isTypingTarget(event.target)) {
         return;
       }
-      if (!firstVisibleTabId) {
+      const activeTabId = getActiveTabId();
+      if (!activeTabId) {
         return;
       }
       event.preventDefault();
       if (event.shiftKey) {
-        void handleRowAction("open-remove", firstVisibleTabId);
+        void handleRowAction("open-remove", activeTabId);
       } else {
-        void handleRowAction("open", firstVisibleTabId);
+        void handleRowAction("open", activeTabId);
       }
       return;
     }
@@ -106,11 +110,25 @@ function bindListeners() {
       if (isTypingTarget(event.target)) {
         return;
       }
-      if (!firstVisibleTabId) {
+      const activeTabId = getActiveTabId();
+      if (!activeTabId) {
         return;
       }
       event.preventDefault();
-      void removeFirstVisibleWithConfirm();
+      void removeActiveWithConfirm(activeTabId);
+      return;
+    }
+
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      if (isTypingTarget(event.target)) {
+        return;
+      }
+      if (visibleTabIds.length === 0) {
+        return;
+      }
+      event.preventDefault();
+      const direction = event.key === "ArrowDown" ? 1 : -1;
+      moveKeyboardFocus(direction);
     }
   });
 }
@@ -139,8 +157,11 @@ function render() {
 
   elements.list.innerHTML = "";
   firstVisibleTabId = visibleTabs[0]?.id || null;
+  visibleTabIds = visibleTabs.map((tab) => tab.id);
+  ensureKeyboardFocusTabId();
   elements.emptyState.classList.toggle("hidden", visibleTabs.length > 0);
   if (visibleTabs.length === 0) {
+    keyboardFocusedTabId = null;
     return;
   }
 
@@ -172,6 +193,10 @@ function render() {
 function renderRow(tab) {
   const row = document.createElement("article");
   row.className = "row";
+  row.dataset.id = tab.id;
+  if (tab.id === keyboardFocusedTabId) {
+    row.classList.add("is-shortcut-focus");
+  }
 
   const meta = document.createElement("div");
   meta.className = "meta";
@@ -219,6 +244,16 @@ async function removeFirstVisibleWithConfirm() {
   await handleRowAction("remove", firstVisibleTabId);
 }
 
+async function removeActiveWithConfirm(tabId) {
+  if (!tabId) {
+    return;
+  }
+  if (!window.confirm("Remove the selected saved tab?")) {
+    return;
+  }
+  await handleRowAction("remove", tabId);
+}
+
 async function clearAllWithConfirm() {
   if (!window.confirm("Clear all saved tabs?")) {
     return;
@@ -258,4 +293,34 @@ function isTypingTarget(target) {
     return false;
   }
   return Boolean(target.closest('input, textarea, select, [contenteditable="true"]'));
+}
+
+function getActiveTabId() {
+  return keyboardFocusedTabId || firstVisibleTabId;
+}
+
+function ensureKeyboardFocusTabId() {
+  if (visibleTabIds.length === 0) {
+    keyboardFocusedTabId = null;
+    return;
+  }
+  if (!keyboardFocusedTabId || !visibleTabIds.includes(keyboardFocusedTabId)) {
+    keyboardFocusedTabId = visibleTabIds[0];
+  }
+}
+
+function moveKeyboardFocus(direction) {
+  ensureKeyboardFocusTabId();
+  const currentIndex = visibleTabIds.indexOf(keyboardFocusedTabId);
+  const nextIndex = clampIndex(currentIndex + direction, 0, visibleTabIds.length - 1);
+  keyboardFocusedTabId = visibleTabIds[nextIndex];
+  render();
+  const activeRow = elements.list.querySelector(`.row[data-id="${CSS.escape(keyboardFocusedTabId)}"]`);
+  if (activeRow instanceof HTMLElement) {
+    activeRow.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+}
+
+function clampIndex(value, min, max) {
+  return Math.min(max, Math.max(min, value));
 }

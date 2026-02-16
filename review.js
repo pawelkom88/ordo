@@ -31,6 +31,7 @@ const elements = {
 
 let currentIndex = 0;
 let currentTotal = 0;
+let completionAutoCloseTimer = null;
 
 void init();
 
@@ -64,6 +65,9 @@ function bindListeners() {
   window.addEventListener("keydown", (event) => {
     if (!elements.completeView.classList.contains("hidden")) {
       if (event.key === "o" || event.key === "O") {
+        if (elements.openSavedButton.disabled) {
+          return;
+        }
         event.preventDefault();
         void elements.openSavedButton.click();
         return;
@@ -123,6 +127,10 @@ async function loadCurrent() {
 
 function renderFromState(current) {
   if (current.done) {
+    if (current.counts.saved === 0 && current.counts.closed === 0) {
+      window.close();
+      return;
+    }
     showCompletion(current.counts);
     return;
   }
@@ -143,9 +151,25 @@ function renderFromState(current) {
 }
 
 function showCompletion(counts) {
+  if (completionAutoCloseTimer) {
+    window.clearTimeout(completionAutoCloseTimer);
+    completionAutoCloseTimer = null;
+  }
+
   elements.activeView.classList.add("hidden");
   elements.completeView.classList.remove("hidden");
   elements.completionSummary.textContent = `Kept ${counts.kept} • Saved ${counts.saved} • Closed ${counts.closed}`;
+
+  const hasSavedTabs = counts.saved > 0;
+  elements.openSavedButton.classList.toggle("hidden", !hasSavedTabs);
+  elements.openSavedButton.disabled = !hasSavedTabs;
+
+  // If user kept everything and produced no actionable output, close automatically.
+  if (!hasSavedTabs && counts.closed === 0) {
+    completionAutoCloseTimer = window.setTimeout(() => {
+      window.close();
+    }, 700);
+  }
 }
 
 async function performAction(action) {

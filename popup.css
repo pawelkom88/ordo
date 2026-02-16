@@ -223,6 +223,7 @@ body {
 
 .segmented label {
   margin: 0;
+  position: relative;
 }
 
 .segmented span {
@@ -239,13 +240,27 @@ body {
 }
 
 .segmented input {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .segmented input:checked + span {
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent-strong);
+}
+
+.segmented input:focus-visible + span {
+  outline: 2px solid rgba(90, 151, 138, 0.55);
+  outline-offset: 2px;
 }
 
 #snooze-minutes,

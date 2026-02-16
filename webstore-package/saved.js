@@ -11,6 +11,7 @@ const elements = {
 let savedTabs = [];
 let query = "";
 let firstVisibleTabId = null;
+let shouldCloseWhenEmpty = false;
 
 void init();
 
@@ -35,8 +36,13 @@ function bindListeners() {
       return;
     }
 
-    const action = target.dataset.action;
-    const tabId = target.dataset.id;
+    const actionButton = target.closest("button[data-action][data-id]");
+    if (!(actionButton instanceof HTMLButtonElement)) {
+      return;
+    }
+
+    const action = actionButton.dataset.action;
+    const tabId = actionButton.dataset.id;
     if (!action || !tabId) {
       return;
     }
@@ -113,6 +119,10 @@ async function refresh() {
   const result = await sendMessage(MESSAGE_TYPES.GET_SAVED_TABS);
   savedTabs = result.savedTabs || [];
   render();
+
+  if (shouldCloseWhenEmpty && savedTabs.length === 0) {
+    window.close();
+  }
 }
 
 function render() {
@@ -184,6 +194,10 @@ function renderRow(tab) {
 }
 
 async function handleRowAction(action, tabId) {
+  if (action === "open-remove" || action === "remove") {
+    shouldCloseWhenEmpty = true;
+  }
+
   if (action === "open") {
     await sendMessage(MESSAGE_TYPES.OPEN_SAVED_TAB, { id: tabId, remove: false });
   } else if (action === "open-remove") {
@@ -209,6 +223,7 @@ async function clearAllWithConfirm() {
   if (!window.confirm("Clear all saved tabs?")) {
     return;
   }
+  shouldCloseWhenEmpty = true;
   await sendMessage(MESSAGE_TYPES.CLEAR_SAVED_TABS);
   await refresh();
 }

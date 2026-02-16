@@ -17,7 +17,6 @@ const elements = {
   snoozeMinutes: document.getElementById("snooze-minutes"),
   savedReminderEnabled: document.getElementById("saved-reminder-enabled"),
   savedReminderDays: document.getElementById("saved-reminder-days"),
-  statusLine: document.getElementById("status-line"),
   startReview: document.getElementById("start-review"),
   openSaved: document.getElementById("open-saved"),
   closePopup: document.getElementById("close-popup"),
@@ -28,45 +27,64 @@ const elements = {
 
 let saveTimer = null;
 let activeHelpButton = null;
+let saveInFlight = null;
 
 void init();
 
 async function init() {
   const status = await sendMessage(MESSAGE_TYPES.GET_STATUS);
   applySettingsToUI(status.settings || DEFAULT_SETTINGS);
-  updateStatusLine(status);
   updateCtaState(status);
   bindListeners();
   await maybeHighlightFirstTimeHelp();
 }
 
 function bindListeners() {
-  elements.threshold.addEventListener("input", () => {
-    elements.thresholdValue.value = elements.threshold.value;
-    queueSettingsSave();
-  });
+  if (elements.threshold && elements.thresholdValue) {
+    elements.threshold.addEventListener("input", () => {
+      elements.thresholdValue.value = elements.threshold.value;
+      queueSettingsSave();
+    });
+  }
 
   for (const option of document.querySelectorAll('input[name="nudge-style"]')) {
     option.addEventListener("change", queueSettingsSave);
   }
 
-  elements.snoozeMinutes.addEventListener("change", queueSettingsSave);
-  elements.savedReminderEnabled.addEventListener("change", queueSettingsSave);
-  elements.savedReminderDays.addEventListener("change", queueSettingsSave);
+  if (elements.snoozeMinutes) {
+    elements.snoozeMinutes.addEventListener("change", () => {
+      void saveSettingsNow();
+    });
+  }
+  if (elements.savedReminderEnabled) {
+    elements.savedReminderEnabled.addEventListener("change", queueSettingsSave);
+  }
+  if (elements.savedReminderDays) {
+    elements.savedReminderDays.addEventListener("change", queueSettingsSave);
+  }
 
-  elements.startReview.addEventListener("click", async () => {
-    await sendMessage(MESSAGE_TYPES.START_REVIEW, { openWindow: true });
-    window.close();
-  });
+  if (elements.startReview) {
+    elements.startReview.addEventListener("click", async () => {
+      await flushPendingSettingsSave();
+      await sendMessage(MESSAGE_TYPES.START_REVIEW, { openWindow: true });
+      window.close();
+    });
+  }
 
-  elements.openSaved.addEventListener("click", async () => {
-    await sendMessage(MESSAGE_TYPES.OPEN_SAVED);
-    window.close();
-  });
+  if (elements.openSaved) {
+    elements.openSaved.addEventListener("click", async () => {
+      await flushPendingSettingsSave();
+      await sendMessage(MESSAGE_TYPES.OPEN_SAVED);
+      window.close();
+    });
+  }
 
-  elements.closePopup.addEventListener("click", () => {
-    window.close();
-  });
+  if (elements.closePopup) {
+    elements.closePopup.addEventListener("click", async () => {
+      await flushPendingSettingsSave();
+      window.close();
+    });
+  }
 
   for (const button of elements.helpButtons) {
     button.setAttribute("aria-expanded", "false");
@@ -97,8 +115,9 @@ function bindListeners() {
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
+      event.preventDefault();
       closeHelpPopover();
-      window.close();
+      void closePopupWithSave();
       return;
     }
 
@@ -107,12 +126,18 @@ function bindListeners() {
     }
 
     if (event.key === "Enter") {
+      if (!elements.startReview) {
+        return;
+      }
       event.preventDefault();
       void elements.startReview.click();
       return;
     }
 
     if (event.key === "v" || event.key === "V") {
+      if (!elements.openSaved) {
+        return;
+      }
       if (elements.openSaved.disabled) {
         return;
       }
@@ -122,14 +147,30 @@ function bindListeners() {
     }
 
   });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      void flushPendingSettingsSave();
+    }
+  });
 }
 
 function applySettingsToUI(settings) {
-  elements.threshold.value = String(settings.threshold);
-  elements.thresholdValue.value = String(settings.threshold);
-  elements.snoozeMinutes.value = String(settings.snoozeMinutes);
-  elements.savedReminderEnabled.checked = Boolean(settings.savedReminderEnabled);
-  elements.savedReminderDays.value = String(settings.savedReminderDays);
+  if (elements.threshold) {
+    elements.threshold.value = String(settings.threshold);
+  }
+  if (elements.thresholdValue) {
+    elements.thresholdValue.value = String(settings.threshold);
+  }
+  if (elements.snoozeMinutes) {
+    elements.snoozeMinutes.value = String(settings.snoozeMinutes);
+  }
+  if (elements.savedReminderEnabled) {
+    elements.savedReminderEnabled.checked = Boolean(settings.savedReminderEnabled);
+  }
+  if (elements.savedReminderDays) {
+    elements.savedReminderDays.value = String(settings.savedReminderDays);
+  }
 
   const styleOption = document.querySelector(
     `input[name="nudge-style"][value="${settings.nudgeStyle}"]`
@@ -152,51 +193,67 @@ function collectSettingsFromUI() {
     NUDGE_STYLES.STANDARD;
 
   return {
-    threshold: Number(elements.threshold.value),
+    threshold: Number(elements.threshold?.value ?? DEFAULT_SETTINGS.threshold),
     nudgeStyle: selectedStyle,
-    snoozeMinutes: Number(elements.snoozeMinutes.value),
-    savedReminderEnabled: elements.savedReminderEnabled.checked,
-    savedReminderDays: Number(elements.savedReminderDays.value)
+    snoozeMinutes: Number(elements.snoozeMinutes?.value ?? DEFAULT_SETTINGS.snoozeMinutes),
+    savedReminderEnabled: Boolean(elements.savedReminderEnabled?.checked),
+    savedReminderDays: Number(elements.savedReminderDays?.value ?? DEFAULT_SETTINGS.savedReminderDays)
   };
 }
 
 function queueSettingsSave() {
   if (saveTimer) {
     window.clearTimeout(saveTimer);
+    saveTimer = null;
   }
 
-  saveTimer = window.setTimeout(async () => {
-    const payload = collectSettingsFromUI();
-    await sendMessage(MESSAGE_TYPES.UPDATE_SETTINGS, payload);
-    const status = await sendMessage(MESSAGE_TYPES.GET_STATUS);
-    updateStatusLine(status);
-    updateCtaState(status);
+  saveTimer = window.setTimeout(() => {
+    saveTimer = null;
+    void saveSettingsNow();
   }, 120);
 }
 
-function updateStatusLine(status) {
-  const { openTabs, settings, state } = status;
-  const overLimit = openTabs > settings.threshold;
-
-  let text = `${openTabs} of ${settings.threshold} tabs open`;
-
-  if (overLimit) {
-    text += " • Over limit";
+async function saveSettingsNow() {
+  if (saveTimer) {
+    window.clearTimeout(saveTimer);
+    saveTimer = null;
   }
 
-  if (state?.snoozedUntil > Date.now()) {
-    const until = new Date(state.snoozedUntil).toLocaleTimeString([], {
-      hour: "numeric",
-      minute: "2-digit"
-    });
-    text += ` • Snoozed until ${until}`;
+  if (saveInFlight) {
+    await saveInFlight;
   }
 
-  elements.statusLine.textContent = text;
-  elements.statusLine.classList.toggle("is-breached", overLimit);
+  const payload = collectSettingsFromUI();
+  saveInFlight = (async () => {
+    await sendMessage(MESSAGE_TYPES.UPDATE_SETTINGS, payload);
+    const status = await sendMessage(MESSAGE_TYPES.GET_STATUS);
+    updateCtaState(status);
+  })();
+
+  try {
+    await saveInFlight;
+  } finally {
+    saveInFlight = null;
+  }
+}
+
+async function flushPendingSettingsSave() {
+  if (!saveTimer && !saveInFlight) {
+    return;
+  }
+  await saveSettingsNow();
+}
+
+async function closePopupWithSave() {
+  await flushPendingSettingsSave();
+  window.close();
 }
 
 function updateCtaState(status) {
+  if (!elements.startReview || !elements.openSaved) {
+    return;
+  }
+
   const savedCount = status.savedCount || 0;
   const overLimit = status.openTabs > status.settings.threshold;
 
@@ -228,6 +285,10 @@ function updateCtaState(status) {
 }
 
 function openHelpPopover(helpKey, button) {
+  if (!elements.helpPopover || !elements.helpPopoverText) {
+    return;
+  }
+
   const text = HELP_TEXT[helpKey];
   if (!text) {
     return;
@@ -246,6 +307,10 @@ function openHelpPopover(helpKey, button) {
 }
 
 function closeHelpPopover() {
+  if (!elements.helpPopover) {
+    return;
+  }
+
   elements.helpPopover.classList.add("hidden");
   elements.helpPopover.setAttribute("aria-hidden", "true");
   if (activeHelpButton) {
@@ -255,6 +320,10 @@ function closeHelpPopover() {
 }
 
 function positionHelpPopover(button) {
+  if (!elements.helpPopover) {
+    return;
+  }
+
   const buttonRect = button.getBoundingClientRect();
   const popoverRect = elements.helpPopover.getBoundingClientRect();
   const viewportPadding = 10;

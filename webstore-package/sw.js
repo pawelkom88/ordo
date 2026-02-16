@@ -224,7 +224,7 @@ async function applySettingsUpdate(partialSettings) {
 
 async function countNormalTabs() {
   const tabs = await chrome.tabs.query({});
-  return tabs.filter((tab) => !tab.incognito).length;
+  return tabs.filter((tab) => !tab.incognito && !isPlaceholderTab(tab.url)).length;
 }
 
 async function evaluateTabBreach({ source } = {}) {
@@ -380,7 +380,24 @@ function isReviewCandidate(tab) {
   if (tab.url.startsWith(`chrome-extension://${chrome.runtime.id}/`)) {
     return false;
   }
+  if (isPlaceholderTab(tab.url)) {
+    return false;
+  }
   return true;
+}
+
+function isPlaceholderTab(url) {
+  if (typeof url !== "string" || url.trim().length === 0) {
+    return true;
+  }
+
+  const normalizedUrl = url.toLowerCase();
+  return (
+    normalizedUrl === "about:blank" ||
+    normalizedUrl.startsWith("chrome://newtab") ||
+    normalizedUrl.startsWith("chrome://new-tab-page") ||
+    normalizedUrl.startsWith("chrome-search://")
+  );
 }
 
 async function openReviewWindow(sessionId) {

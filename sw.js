@@ -59,6 +59,17 @@ chrome.tabs.onActivated.addListener(async ({ tabId }) => {
   }
 });
 
+chrome.tabs.onUpdated.addListener(async (_tabId, changeInfo, tab) => {
+  if (tab.incognito) {
+    return;
+  }
+
+  // Critical for placeholder-tab logic: empty/new tabs become "real" only after URL changes.
+  if (typeof changeInfo.url === "string") {
+    await evaluateTabBreach({ source: "tabUpdated" });
+  }
+});
+
 chrome.notifications.onButtonClicked.addListener(async (notificationId, buttonIndex) => {
   if (notificationId === NOTIFICATION_IDS.BREACH) {
     if (buttonIndex === 0) {
@@ -224,7 +235,7 @@ async function applySettingsUpdate(partialSettings) {
 
 async function countNormalTabs() {
   const tabs = await chrome.tabs.query({});
-  return tabs.filter((tab) => !tab.incognito && !isPlaceholderTab(tab.url)).length;
+  return tabs.filter((tab) => !tab.incognito && hasManageableUrl(tab.url)).length;
 }
 
 async function evaluateTabBreach({ source } = {}) {
@@ -377,27 +388,23 @@ function isReviewCandidate(tab) {
   if (typeof tab.url !== "string") {
     return false;
   }
-  if (tab.url.startsWith(`chrome-extension://${chrome.runtime.id}/`)) {
-    return false;
-  }
-  if (isPlaceholderTab(tab.url)) {
+  if (!hasManageableUrl(tab.url)) {
     return false;
   }
   return true;
 }
 
-function isPlaceholderTab(url) {
+function hasManageableUrl(url) {
   if (typeof url !== "string" || url.trim().length === 0) {
-    return true;
+    return false;
   }
 
-  const normalizedUrl = url.toLowerCase();
-  return (
-    normalizedUrl === "about:blank" ||
-    normalizedUrl.startsWith("chrome://newtab") ||
-    normalizedUrl.startsWith("chrome://new-tab-page") ||
-    normalizedUrl.startsWith("chrome-search://")
-  );
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch (_error) {
+    return false;
+  }
 }
 
 async function openReviewWindow(sessionId) {

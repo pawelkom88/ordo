@@ -72,7 +72,7 @@ function bindListeners() {
         void elements.openSavedButton.click();
         return;
       }
-      if (event.key === "w" || event.key === "W" || event.key === "Enter") {
+      if (event.key === "Enter") {
         event.preventDefault();
         void elements.closeWindowButton.click();
         return;

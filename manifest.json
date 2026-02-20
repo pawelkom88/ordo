@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "ORDO",
-  "description": "Keep tabs manageable with neutral, user-controlled nudges.",
+  "name": "Ordo – Keyboard Tab Manager",
+  "description": "Keyboard-first tab triage. Review, save, or close Chrome tabs in seconds using simple shortcuts.",
   "version": "0.1.0",
   "commands": {
     "_execute_action": {
@@ -24,7 +24,7 @@
     "type": "module"
   },
   "action": {
-    "default_title": "ORDO",
+    "default_title": "Ordo – Keyboard Tab Manager",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "assets/icons/icon-16.png",

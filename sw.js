@@ -24,6 +24,7 @@ import { getDomain } from "./shared/time.js";
 
 const reviewSessions = new Map();
 const createdAtByTabId = new Map();
+let _breachEvalLock = Promise.resolve();
 
 chrome.runtime.onInstalled.addListener(async () => {
   await boot();
@@ -32,7 +33,6 @@ chrome.runtime.onInstalled.addListener(async () => {
 
 chrome.runtime.onStartup.addListener(async () => {
   await boot();
-  await evaluateTabBreach({ source: "startup" });
 });
 
 chrome.tabs.onCreated.addListener(async (tab) => {
@@ -133,10 +133,6 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
 
 async function boot() {
   await ensureStorageDefaults();
-  // Reset breach state so a restarted service worker always re-evaluates
-  // from a clean slate. Without this, a persisted `breachActive: true` would
-  // prevent `startedNewBreach` from ever being true, silencing notifications.
-  await updateState({ breachActive: false, snoozedUntil: 0 });
   await seedTabMeta();
   await reconcileSavedReminderAlarm();
   await evaluateTabBreach({ source: "boot" });
@@ -242,7 +238,16 @@ async function countNormalTabs() {
   return tabs.filter((tab) => !tab.incognito && hasManageableUrl(tab.url)).length;
 }
 
-async function evaluateTabBreach({ source } = {}) {
+function evaluateTabBreach(opts) {
+  // Serialize all calls so concurrent events (onCreated + onUpdated firing
+  // at the same time) don't both read stale state and double-notify.
+  _breachEvalLock = _breachEvalLock
+    .catch(() => { })
+    .then(() => _doEvaluateTabBreach(opts));
+  return _breachEvalLock;
+}
+
+async function _doEvaluateTabBreach({ source } = {}) {
   const [settings, state] = await Promise.all([getSettings(), getState()]);
   const openTabs = await countNormalTabs();
   const breached = openTabs > settings.threshold;
@@ -252,9 +257,10 @@ async function evaluateTabBreach({ source } = {}) {
 
   if (!breached) {
     if (state.breachActive) {
-      await updateState({ breachActive: false, lastNotifiedTabCount: 0 });
+      await updateState({ breachActive: false, lastNotifiedTabCount: 0, snoozedUntil: 0 });
     }
     await chrome.alarms.clear(ALARM_NAMES.FOCUSED_DELAY);
+    await chrome.alarms.clear(ALARM_NAMES.SNOOZE_END);
     await clearBadge();
     await setActionIcon(false);
     return;
@@ -291,6 +297,7 @@ async function evaluateTabBreach({ source } = {}) {
     if (source === "focusedDelay" || source === "snoozeEnd") {
       await sendBreachNotification(openTabs, settings.threshold);
       await updateState({ lastBreachNotifiedAt: now });
+      await chrome.alarms.create(ALARM_NAMES.SNOOZE_END, { delayInMinutes: settings.snoozeMinutes });
       return;
     }
 
@@ -298,19 +305,31 @@ async function evaluateTabBreach({ source } = {}) {
     return;
   }
 
-  // Standard style: notify on first breach, on each additional tab opened while over
-  // the limit (so you can't miss it), and when snooze ends.
-  const tabCountGrewWhileBreached =
-    !startedNewBreach &&
-    source === "tabUpdated" &&
-    openTabs > (state.lastNotifiedTabCount ?? 0);
+  // Standard style: notify once per snooze interval. Use a time-based cooldown
+  // (lastBreachNotifiedAt + snoozeMinutes) instead of breachActive so that
+  // oscillating around the threshold (close one tab, open another) doesn't
+  // trigger repeated notifications.
+  const cooldownMs = settings.snoozeMinutes * 60_000;
+  const cooldownExpired = (now - (state.lastBreachNotifiedAt || 0)) >= cooldownMs;
+  const shouldNotify = source === "snoozeEnd" || cooldownExpired;
 
-  if (startedNewBreach || source === "snoozeEnd" || tabCountGrewWhileBreached) {
-    console.log(`[ORDO] Sending breach notification (startedNewBreach=${startedNewBreach} source=${source} tabCountGrewWhileBreached=${tabCountGrewWhileBreached})`);
+  console.log(`[ORDO] cooldownExpired=${cooldownExpired} (${Math.round((now - (state.lastBreachNotifiedAt || 0)) / 1000)}s since last notification, cooldown=${settings.snoozeMinutes}min) shouldNotify=${shouldNotify}`);
+
+  if (shouldNotify) {
+    console.log(`[ORDO] Sending breach notification (source=${source})`);
     await sendBreachNotification(openTabs, settings.threshold);
     await updateState({ lastBreachNotifiedAt: now, lastNotifiedTabCount: openTabs });
+    await chrome.alarms.create(ALARM_NAMES.SNOOZE_END, { delayInMinutes: settings.snoozeMinutes });
   } else {
-    console.log(`[ORDO] Skipping notification: breach ongoing, tab count unchanged`);
+    // Make sure the recurring alarm exists (may have been lost on SW restart).
+    const existing = await chrome.alarms.get(ALARM_NAMES.SNOOZE_END);
+    if (!existing) {
+      const remainingMs = cooldownMs - (now - (state.lastBreachNotifiedAt || 0));
+      const remainingMin = Math.max(1, Math.ceil(remainingMs / 60_000));
+      console.log(`[ORDO] Re-scheduling reminder alarm in ${remainingMin} min`);
+      await chrome.alarms.create(ALARM_NAMES.SNOOZE_END, { delayInMinutes: remainingMin });
+    }
+    console.log(`[ORDO] Skipping notification: cooldown active`);
   }
 }
 

@@ -160,8 +160,8 @@
         <nav class="hidden items-center gap-8 md:flex">
 
 
-          <a href="https://chromewebstore.google.com/detail/ordo/menkoepcenjhlnijijnhikoffbaphfao?authuser=0&hl=en-GB" target="_blank"
-            class="block mx-auto cursor-pointer w-48" aria-label="Add to Chrome">
+          <a href="https://chromewebstore.google.com/detail/ordo/menkoepcenjhlnijijnhikoffbaphfao?authuser=0&hl=en-GB"
+            target="_blank" class="block mx-auto cursor-pointer w-48" aria-label="Add to Chrome">
             <img src="./assets/icons/ordo-accent-btn.webp" alt="ORDO Logo - A tab management browser extension">
           </a>
 
@@ -186,8 +186,8 @@
         </p>
         <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
 
-          <a href="https://chromewebstore.google.com/detail/ordo/menkoepcenjhlnijijnhikoffbaphfao?authuser=0&hl=en-GB" target="_blank"
-            class="block cursor-pointer lg:w-48 scale-95" aria-label="Add to Chrome">
+          <a href="https://chromewebstore.google.com/detail/ordo/menkoepcenjhlnijijnhikoffbaphfao?authuser=0&hl=en-GB"
+            target="_blank" class="block cursor-pointer lg:w-48 scale-95" aria-label="Add to Chrome">
             <img src="./assets/icons/ordo-cta-btn.webp" alt="ORDO Logo - A tab management browser extension">
           </a>
           <a class="cursor-pointer lg:w-48" href="#video-demo">
@@ -290,49 +290,47 @@
 
 
       <!-- Getting the most out of Ordo -->
-      <section class="mx-auto w-full max-w-[1100px] px-6 pb-20" id="setup">
-        <div class="rounded-2xl border border-primary/10 bg-white dark:bg-gray-800/50 p-10 shadow-sm">
-          <div class="mb-8 flex items-center gap-3">
-            <span class="material-symbols-outlined text-primary">checklist</span>
-            <h2 class="text-xl font-bold tracking-tight">One-time setup for the full experience</h2>
+      <section class="mx-auto w-full max-w-[1100px] px-6 py-24" id="setup">
+        <div class="mb-16">
+          <h2 class="text-3xl font-bold tracking-tight md:text-4xl text-center md:text-left">One-time setup for the full
+            experience</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-10">
+          <!-- Step 1 -->
+          <div class="flex flex-col gap-4 border-t border-[#131515]/10 dark:border-white/10 pt-6">
+            <span class="text-md font-bold text-[#FCC014] ">01</span>
+            <h3 class="font-semibold text-lg leading-snug">Allow Chrome notifications in system settings</h3>
+            <p class="text-[15px] text-[#4a5352] dark:text-gray-300 leading-relaxed">
+              Find <strong class="text-[#131515] dark:text-gray-100 font-medium">Google Chrome</strong> in your OS
+              notification
+              settings and make sure notifications are <strong
+                class="text-[#131515] dark:text-gray-100 font-medium">allowed and
+                set to persistent alerts</strong>.
+            </p>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="flex flex-col gap-3">
-              <div class="flex items-center gap-2">
-                <span
-                  class="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">1</span>
-                <span class="font-semibold text-sm">Allow Chrome notifications in system settings</span>
-              </div>
-              <p class="text-sm text-[#6f7b79] dark:text-gray-400 leading-relaxed pl-8">
-                Find <strong class="text-[#131515] dark:text-gray-300">Google Chrome</strong> in your OS notification
-                settings and make sure notifications are <strong class="text-[#131515] dark:text-gray-300">allowed and
-                  set to persistent alerts</strong>.
-              </p>
-            </div>
-            <div class="flex flex-col gap-3">
-              <div class="flex items-center gap-2">
-                <span
-                  class="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-yellow/15 text-xs font-bold text-accent-yellow">2</span>
-                <span class="font-semibold text-sm">Set your tab limit</span>
-              </div>
-              <p class="text-sm text-[#6f7b79] dark:text-gray-400 leading-relaxed pl-8">
-                Open Ordo (<kbd
-                  class="px-1.5 py-0.5 rounded border border-gray-200 text-xs font-mono bg-gray-50 dark:bg-gray-700">⌘⇧Y</kbd>)
-                and drag the slider to your comfortable limit. 7–10 is a good start.
-              </p>
-            </div>
-            <div class="flex flex-col gap-3">
-              <div class="flex items-center gap-2">
-                <span
-                  class="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-coral/15 text-xs font-bold text-accent-coral">3</span>
-                <span class="font-semibold text-sm">Choose your nudge style</span>
-              </div>
-              <p class="text-sm text-[#6f7b79] dark:text-gray-400 leading-relaxed pl-8">
-                <strong class="text-[#131515] dark:text-gray-300">Standard</strong> alerts you the moment you go over.
-                <strong class="text-[#131515] dark:text-gray-300">Quiet</strong> just shows a badge. <strong
-                  class="text-[#131515] dark:text-gray-300">Focused</strong> waits for a calm moment.
-              </p>
-            </div>
+
+          <!-- Step 2 -->
+          <div class="flex flex-col gap-4 border-t border-[#131515]/10 dark:border-white/10 pt-6">
+            <span class="text-md font-bold text-[#FCC014] ">02</span>
+            <h3 class="font-semibold text-lg leading-snug">Set your tab limit</h3>
+            <p class="text-[15px] text-[#4a5352] dark:text-gray-300 leading-relaxed">
+              Open Ordo (<kbd
+                class="px-1.5 py-[1px] mx-0.5 rounded-md border border-gray-200 shadow-sm text-xs font-mono font-medium bg-white text-[#131515] dark:bg-gray-800 dark:border-gray-700 dark:text-gray-100">Ctrl/⌘+Shift+Y</kbd>)
+              and drag the slider to your comfortable limit. 7–10 is a good start.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="flex flex-col gap-4 border-t border-[#131515]/10 dark:border-white/10 pt-6">
+            <span class="text-md font-bold text-[#FCC014] ">03</span>
+            <h3 class="font-semibold text-lg leading-snug">Choose your nudge style</h3>
+            <p class="text-[15px] text-[#4a5352] dark:text-gray-300 leading-relaxed">
+              <strong class="text-[#131515] dark:text-gray-100 font-medium">Standard</strong> alerts you the moment you
+              go over.
+              <strong class="text-[#131515] dark:text-gray-100 font-medium">Quiet</strong> just shows a badge. <strong
+                class="text-[#131515] dark:text-gray-100 font-medium">Focused</strong> waits for a calm moment.
+            </p>
           </div>
         </div>
       </section>
@@ -342,8 +340,8 @@
         <div class="mx-auto max-w-[1100px] text-center">
           <h2 class="mb-8 text-4xl font-black tracking-tight dark:text-white">Ready to clear the clutter?</h2>
           <div class="mb-8">
-            <a href="https://chromewebstore.google.com/detail/ordo/menkoepcenjhlnijijnhikoffbaphfao?authuser=0&hl=en-GB" target="_blank"
-              class="block mx-auto cursor-pointer w-48" aria-label="Add to Chrome">
+            <a href="https://chromewebstore.google.com/detail/ordo/menkoepcenjhlnijijnhikoffbaphfao?authuser=0&hl=en-GB"
+              target="_blank" class="block mx-auto cursor-pointer w-48" aria-label="Add to Chrome">
               <img src="./assets/icons/ordo-cta-btn.webp" alt="ORDO Logo - A tab management browser extension">
             </a>
           </div>

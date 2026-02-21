@@ -133,6 +133,10 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
 
 async function boot() {
   await ensureStorageDefaults();
+  // Reset breach state so a restarted service worker always re-evaluates
+  // from a clean slate. Without this, a persisted `breachActive: true` would
+  // prevent `startedNewBreach` from ever being true, silencing notifications.
+  await updateState({ breachActive: false, snoozedUntil: 0 });
   await seedTabMeta();
   await reconcileSavedReminderAlarm();
   await evaluateTabBreach({ source: "boot" });
@@ -244,9 +248,11 @@ async function evaluateTabBreach({ source } = {}) {
   const breached = openTabs > settings.threshold;
   const now = Date.now();
 
+  console.log(`[ORDO] evaluateTabBreach source=${source} openTabs=${openTabs} threshold=${settings.threshold} breached=${breached} breachActive=${state.breachActive} snoozedUntil=${state.snoozedUntil} nudgeStyle=${settings.nudgeStyle}`);
+
   if (!breached) {
     if (state.breachActive) {
-      await updateState({ breachActive: false });
+      await updateState({ breachActive: false, lastNotifiedTabCount: 0 });
     }
     await chrome.alarms.clear(ALARM_NAMES.FOCUSED_DELAY);
     await clearBadge();
@@ -264,6 +270,7 @@ async function evaluateTabBreach({ source } = {}) {
 
   const snoozed = state.snoozedUntil > now;
   if (snoozed) {
+    console.log(`[ORDO] Snoozed until ${new Date(state.snoozedUntil).toISOString()}, skipping notification`);
     if (!state.breachActive) {
       await updateState({ breachActive: true });
     }
@@ -271,6 +278,7 @@ async function evaluateTabBreach({ source } = {}) {
   }
 
   const startedNewBreach = !state.breachActive;
+  console.log(`[ORDO] startedNewBreach=${startedNewBreach} lastBreachNotifiedAt=${state.lastBreachNotifiedAt}`);
   if (startedNewBreach) {
     await updateState({ breachActive: true });
   }
@@ -290,9 +298,19 @@ async function evaluateTabBreach({ source } = {}) {
     return;
   }
 
-  if (startedNewBreach || source === "snoozeEnd") {
+  // Standard style: notify on first breach, on each additional tab opened while over
+  // the limit (so you can't miss it), and when snooze ends.
+  const tabCountGrewWhileBreached =
+    !startedNewBreach &&
+    source === "tabUpdated" &&
+    openTabs > (state.lastNotifiedTabCount ?? 0);
+
+  if (startedNewBreach || source === "snoozeEnd" || tabCountGrewWhileBreached) {
+    console.log(`[ORDO] Sending breach notification (startedNewBreach=${startedNewBreach} source=${source} tabCountGrewWhileBreached=${tabCountGrewWhileBreached})`);
     await sendBreachNotification(openTabs, settings.threshold);
-    await updateState({ lastBreachNotifiedAt: now });
+    await updateState({ lastBreachNotifiedAt: now, lastNotifiedTabCount: openTabs });
+  } else {
+    console.log(`[ORDO] Skipping notification: breach ongoing, tab count unchanged`);
   }
 }
 
@@ -311,15 +329,22 @@ function scheduleFocusedDelay() {
 }
 
 async function sendBreachNotification(openTabs, threshold) {
-  await chrome.notifications.clear(NOTIFICATION_IDS.BREACH);
-  await chrome.notifications.create(NOTIFICATION_IDS.BREACH, {
-    type: "basic",
-    iconUrl: "assets/icons/icon-128.png",
-    title: "Tab limit reached",
-    message: `You have ${openTabs} tabs open (limit ${threshold}). Want to decide what stays?`,
-    buttons: [{ title: "Decide now" }, { title: "Later" }],
-    priority: 0
-  });
+  console.log(`[ORDO] sendBreachNotification called: ${openTabs} tabs, limit ${threshold}`);
+  try {
+    await chrome.notifications.clear(NOTIFICATION_IDS.BREACH);
+    const notifId = await chrome.notifications.create(NOTIFICATION_IDS.BREACH, {
+      type: "basic",
+      iconUrl: "assets/icons/icon-128.png",
+      title: "Tab limit reached",
+      message: `You have ${openTabs} tabs open (limit ${threshold}). Want to decide what stays?`,
+      buttons: [{ title: "Decide now" }, { title: "Later" }],
+      requireInteraction: true,
+      priority: 2
+    });
+    console.log(`[ORDO] Notification created with id: ${notifId}`);
+  } catch (err) {
+    console.error("[ORDO] Failed to create breach notification:", err);
+  }
 }
 
 async function snoozeFor(requestedMinutes) {
@@ -692,13 +717,13 @@ async function maybeSendSavedReminder() {
 async function setActionIcon(isActive) {
   const path = isActive
     ? {
-        "16": "assets/icons/icon-active-16.png",
-        "32": "assets/icons/icon-active-32.png"
-      }
+      "16": "assets/icons/icon-active-16.png",
+      "32": "assets/icons/icon-active-32.png"
+    }
     : {
-        "16": "assets/icons/icon-16.png",
-        "32": "assets/icons/icon-32.png"
-      };
+      "16": "assets/icons/icon-16.png",
+      "32": "assets/icons/icon-32.png"
+    };
 
   await chrome.action.setIcon({ path });
 }
